@@ -1,595 +1,338 @@
-
 <!DOCTYPE html>
 <html lang="ja">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#090811">
-<title>SoundMatch</title>
-
+<meta name="description" content="好きな曲の特徴を分析して、新しい音楽を発見するSoundMatch">
+<title>SoundMatch 3.0</title>
 <style>
-* {
-  box-sizing: border-box;
-}
-
-body {
-  margin: 0;
-  background: #090811;
-  color: #f5f2ff;
-  font-family: system-ui, sans-serif;
-}
-
-header {
-  padding: 20px;
-  border-bottom: 1px solid #302440;
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-}
-
-.logo {
-  font-size: 23px;
-  font-weight: 800;
-}
-
-.logo span {
-  color: #a879ff;
-}
-
-.tag {
-  color: #b89aff;
-  font-size: 10px;
-  letter-spacing: 2px;
-}
-
-main {
-  max-width: 650px;
-  margin: auto;
-  padding: 20px 16px 50px;
-}
-
-.hero {
-  text-align: center;
-  padding: 28px 0;
-}
-
-.wave {
-  color: #b18aff;
-  font-size: 35px;
-}
-
-.hero h1 {
-  font-size: 29px;
-}
-
-.hero h1 span {
-  color: #b18aff;
-}
-
-.hero p {
-  color: #9891aa;
-  font-size: 13px;
-}
-
-.panel {
-  background: #15111f;
-  border: 1px solid #302440;
-  border-radius: 17px;
-  padding: 19px;
-  margin-bottom: 17px;
-}
-
-.heading {
-  font-size: 15px;
-  font-weight: bold;
-  margin-bottom: 14px;
-}
-
-label {
-  display: block;
-  color: #c3b8d6;
-  font-size: 12px;
-  margin: 15px 0 8px;
-}
-
-input, select {
-  width: 100%;
-  padding: 14px;
-  background: #0d0a15;
-  border: 1px solid #393047;
-  border-radius: 10px;
-  color: white;
-  font-size: 14px;
-  outline: none;
-}
-
-input:focus, select:focus {
-  border-color: #a879ff;
-}
-
-.chips {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 8px;
-}
-
-.chip {
-  width: auto;
-  margin: 0;
-  padding: 9px 13px;
-  border-radius: 30px;
-  border: 1px solid #40344f;
-  background: #0e0b16;
-  color: #c9bfd8;
-  font-size: 12px;
-}
-
-.chip.active {
-  background: #6334a0;
-  border-color: #b28aff;
-  color: white;
-}
-
-.main-button {
-  width: 100%;
-  padding: 16px;
-  margin-top: 12px;
-  border: none;
-  border-radius: 13px;
-  background: linear-gradient(110deg,#7440c8,#a45be8);
-  color: white;
-  font-size: 15px;
-  font-weight: bold;
-  cursor: pointer;
-}
-
-.main-button:disabled {
-  opacity: .6;
-}
-
-.hint {
-  color: #8e849e;
-  font-size: 11px;
-  line-height: 1.7;
-}
-
-.result {
-  border-top: 1px solid #302440;
-  padding: 15px 0;
-}
-
-.result-top {
-  display: flex;
-  align-items: center;
-  gap: 13px;
-}
-
-.cover {
-  width: 58px;
-  height: 58px;
-  flex-shrink: 0;
-  border-radius: 10px;
-  object-fit: cover;
-  background: #302440;
-}
-
-.result h3 {
-  font-size: 14px;
-  margin: 0 0 5px;
-  overflow-wrap: anywhere;
-}
-
-.result p {
-  font-size: 11px;
-  color: #9e94ad;
-  margin: 3px 0;
-}
-
-.spotify {
-  display: inline-block;
-  margin-top: 12px;
-  padding: 10px 15px;
-  border-radius: 22px;
-  background: #1DB954;
-  color: #06140a;
-  text-decoration: none;
-  font-size: 12px;
-  font-weight: bold;
-}
-
-audio {
-  width: 100%;
-  margin-top: 12px;
-  height: 38px;
-}
-
-.empty {
-  text-align: center;
-  color: #8f859e;
-  font-size: 13px;
-  padding: 22px 0;
-}
-
-.status {
-  color: #b99aff;
-  font-size: 12px;
-  margin-bottom: 12px;
-}
-
-footer {
-  text-align: center;
-  color: #655d70;
-  font-size: 11px;
-  padding: 25px;
-}
+:root{color-scheme:dark;--bg:#090811;--panel:#15111f;--panel2:#0e0b16;--line:#302440;--text:#f5f2ff;--muted:#a49ab2;--purple:#ad83ff;--purple2:#7440c8;--green:#1ed760}
+*{box-sizing:border-box}
+body{margin:0;background:radial-gradient(ellipse at 50% -20%,#24143b 0%,var(--bg) 55%);color:var(--text);font-family:system-ui,-apple-system,"Segoe UI",sans-serif;min-height:100vh}
+header{padding:18px 20px;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;align-items:center;max-width:900px;margin:auto}
+.logo{font-size:23px;font-weight:850;letter-spacing:-1px}.logo span{color:var(--purple)}
+.tag{font-size:10px;letter-spacing:2px;color:#b99aff}
+main{max-width:760px;margin:auto;padding:24px 16px 55px}
+.hero{text-align:center;padding:25px 0 28px}.wave{font-size:32px;color:var(--purple)}
+.hero h1{font-size:clamp(27px,6vw,38px);margin:8px 0}.hero h1 span{color:var(--purple)}
+.hero p{font-size:13px;color:var(--muted);line-height:1.7}
+.panel{background:linear-gradient(145deg,#191323,#12101a);border:1px solid var(--line);border-radius:18px;padding:19px;margin-bottom:16px;box-shadow:0 12px 35px #0002}
+.heading{font-size:15px;font-weight:750;margin-bottom:13px}
+label{display:block;color:#c9bddb;font-size:12px;margin:14px 0 7px}
+input{width:100%;padding:14px;background:var(--panel2);border:1px solid #40344f;border-radius:10px;color:white;font-size:14px;outline:none}
+input:focus{border-color:var(--purple)}
+.sub{font-size:11px;color:var(--muted);line-height:1.65;margin-top:8px}
+button{font:inherit;cursor:pointer}
+.primary{width:100%;border:0;border-radius:12px;padding:15px;background:linear-gradient(110deg,#7440c8,#a45be8);color:white;font-size:15px;font-weight:750;margin-top:16px}
+.primary:disabled{opacity:.55;cursor:wait}
+.secondary{border:1px solid #57416f;background:#21182d;color:#e6d9ff;border-radius:10px;padding:11px 14px;font-size:12px}
+.status{font-size:12px;color:#c4a7ff;margin:10px 0}
+.progress{height:6px;border-radius:9px;background:#2a2134;overflow:hidden;margin-top:10px}
+.progress span{display:block;height:100%;width:0;background:linear-gradient(90deg,#8050d8,#c29cff);transition:width .25s}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.metric{background:#0e0b16;border:1px solid #302440;border-radius:12px;padding:12px;min-width:0}
+.metric small{display:block;color:#a99bb9;font-size:11px;margin-bottom:6px}
+.metric strong{font-size:17px;color:#e9dcff;overflow-wrap:anywhere}
+.metric p{font-size:10px;color:#8f849c;margin:5px 0 0;line-height:1.5}
+.result{border-top:1px solid var(--line);padding:15px 0}
+.result-top{display:flex;gap:12px;align-items:center}
+.cover{width:58px;height:58px;border-radius:10px;object-fit:cover;background:#302440;flex-shrink:0}
+.result h3{font-size:14px;margin:0 0 5px;overflow-wrap:anywhere}
+.result p{font-size:11px;color:var(--muted);margin:3px 0}
+.spotify{display:inline-block;margin-top:11px;padding:9px 14px;border-radius:22px;background:var(--green);color:#06140a;text-decoration:none;font-size:12px;font-weight:800}
+audio{width:100%;height:38px;margin-top:10px}
+.empty{text-align:center;color:var(--muted);font-size:13px;padding:20px 5px;line-height:1.7}
+.pill{display:inline-block;background:#2a1c3d;color:#d6bdff;border:1px solid #533875;border-radius:20px;padding:4px 9px;font-size:10px;margin:3px 4px 3px 0}
+.warning{background:#211a2b;border:1px solid #514064;border-radius:12px;padding:12px;color:#c9bdd8;font-size:11px;line-height:1.7}
+footer{text-align:center;color:#71677d;font-size:11px;padding:25px}
+@media(max-width:430px){main{padding-left:13px;padding-right:13px}.panel{padding:16px}.grid{gap:8px}.metric{padding:10px}.metric strong{font-size:15px}}
 </style>
 </head>
-
 <body>
-
-<header>
-  <div class="logo">Sound<span>Match</span></div>
-  <div class="tag">MUSIC DISCOVERY</div>
-</header>
-
+<header><div class="logo">Sound<span>Match</span></div><div class="tag">MUSIC DISCOVERY 3.0</div></header>
 <main>
-
 <section class="hero">
   <div class="wave">〰 ♫ 〰</div>
   <h1>Find your <span>next favorite.</span></h1>
-  <p>好きな曲から、新しいお気に入りを。</p>
+  <p>曲を1つ選ぶだけ。音の特徴を分析して、<br>新しいお気に入りを見つけよう。</p>
 </section>
 
 <section class="panel">
-  <div class="heading">🔍 基準にする曲</div>
-
+  <div class="heading">🎧 基準にする曲</div>
   <label for="song">曲名</label>
-  <input id="song" placeholder="例：コウを追いかけて">
-
+  <input id="song" placeholder="例：コウを追いかけて" autocomplete="off">
   <label for="artist">アーティスト名（任意）</label>
-  <input id="artist" placeholder="アーティスト名">
+  <input id="artist" placeholder="アーティスト名" autocomplete="off">
+  <label for="audioFile">または分析する音源ファイルを選択</label>
+  <input id="audioFile" type="file" accept="audio/*">
+  <p class="sub">MP3・M4A・WAVなど。音源ファイルを選ぶと、その音源を優先して分析するよ。ファイルはこのブラウザ内で処理し、サーバーにはアップロードしません。</p>
+  <button class="primary" id="search" type="button">✦ 曲を分析して似た曲を探す</button>
+  <div id="status" class="status" role="status" aria-live="polite"></div>
+  <div class="progress" id="progress" hidden><span id="progressBar"></span></div>
 </section>
 
-<section class="panel">
-  <div class="heading">🎹 好みの音楽</div>
-
-  <label>楽器構成</label>
-  <div class="chips" data-group="instrument">
-    <button type="button" class="chip active">ピアノ</button>
-    <button type="button" class="chip active">バイオリン</button>
-    <button type="button" class="chip">ギター</button>
-    <button type="button" class="chip">ストリングス</button>
-    <button type="button" class="chip">シンセ</button>
-    <button type="button" class="chip">ドラム</button>
-    <button type="button" class="chip">オーケストラ</button>
-  </div>
-
-  <label for="bpm">テンポ・BPM</label>
-  <select id="bpm">
-    <option value="any">指定しない</option>
-    <option value="slow">ゆっくり（〜90）</option>
-    <option value="mid">普通（90〜120）</option>
-    <option value="fast">速い（120〜150）</option>
-    <option value="veryfast">かなり速い（150〜）</option>
-  </select>
-
-  <label>リズム</label>
-  <div class="chips" data-group="rhythm">
-    <button type="button" class="chip">8ビート</button>
-    <button type="button" class="chip">16ビート</button>
-    <button type="button" class="chip">3拍子</button>
-    <button type="button" class="chip">6/8拍子</button>
-    <button type="button" class="chip">跳ねるリズム</button>
-    <button type="button" class="chip">自由・流動的</button>
-  </div>
-
-  <label>ボーカル</label>
-  <div class="chips" data-group="vocal">
-    <button type="button" class="chip active">ボーカルなし</button>
-    <button type="button" class="chip">男性ボーカル</button>
-    <button type="button" class="chip">女性ボーカル</button>
-    <button type="button" class="chip">合唱</button>
-    <button type="button" class="chip">どれでも</button>
-  </div>
-
-  <label>曲の雰囲気</label>
-  <div class="chips" data-group="mood">
-    <button type="button" class="chip">切ない</button>
-    <button type="button" class="chip active">幻想的</button>
-    <button type="button" class="chip">壮大</button>
-    <button type="button" class="chip active">疾走感</button>
-    <button type="button" class="chip">穏やか</button>
-    <button type="button" class="chip">神秘的</button>
-    <button type="button" class="chip">暗い</button>
-    <button type="button" class="chip">明るい</button>
-  </div>
+<section class="panel" id="analysis">
+  <div class="heading">🧠 曲の自動分析</div>
+  <div class="empty">曲を検索すると、分析結果がここに表示されます。</div>
 </section>
 
-<button type="button" class="main-button" id="search">
-  ✦ 似た曲を探す
-</button>
-
-<p class="hint">
-  ※現在の推薦はジャンル・アーティスト情報を使った簡易方式です。
-</p>
-
-<section class="panel" id="results" style="margin-top:25px">
+<section class="panel" id="results">
   <div class="heading">♫ おすすめの曲</div>
-  <div class="empty">
-    曲名を入力して検索してみよう。
-  </div>
+  <div class="empty">まだおすすめ曲はありません。</div>
 </section>
 
+<section class="warning">
+  <strong>分析について</strong><br>
+  BPM・音量の変化・音の明るさは音声信号から推定します。雰囲気はそれらをもとにした簡易推定です。楽器名やボーカルの有無を確実に判定するAIモデルは、現段階では搭載していません。音源を取得できない曲は、曲情報を使った候補検索に切り替えます。
+</section>
 </main>
-
 <footer>SoundMatch · Discover your sound.</footer>
 
 <script>
 (() => {
-  'use strict';
+'use strict';
 
-  const searchButton = document.getElementById('search');
-  const results = document.getElementById('results');
-  const songInput = document.getElementById('song');
-  const artistInput = document.getElementById('artist');
+const $ = id => document.getElementById(id);
+const button = $('search');
+const statusBox = $('status');
+const analysisBox = $('analysis');
+const resultsBox = $('results');
+const progress = $('progress');
+const progressBar = $('progressBar');
 
-  // 要素が取得できない場合はエラーを表示
-  if (!searchButton || !results || !songInput || !artistInput) {
-    console.error('SoundMatch: 必要なHTML要素が見つかりません。');
-    return;
+function escapeHTML(value) {
+  return String(value ?? '').replace(/[&<>"']/g, c => ({
+    '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'
+  }[c]));
+}
+function setStatus(message, percent) {
+  statusBox.textContent = message || '';
+  if (typeof percent === 'number') {
+    progress.hidden = false;
+    progressBar.style.width = Math.max(0,Math.min(100,percent)) + '%';
+  } else {
+    progress.hidden = true;
+    progressBar.style.width = '0%';
   }
+}
+async function searchMusic(term, limit=50) {
+  const url = 'https://itunes.apple.com/search?term=' +
+    encodeURIComponent(term) + '&entity=song&limit=' + limit + '&country=JP';
+  const response = await fetch(url);
+  if (!response.ok) throw new Error('楽曲検索サービスに接続できませんでした。');
+  const data = await response.json();
+  return data.results || [];
+}
+function spotifyURL(track) {
+  return 'https://open.spotify.com/search/' +
+    encodeURIComponent((track.trackName || '') + ' ' + (track.artistName || ''));
+}
+function card(track) {
+  const image = track.artworkUrl100 || '';
+  const preview = track.previewUrl || '';
+  return `<article class="result">
+    <div class="result-top">
+      ${image ? `<img class="cover" src="${escapeHTML(image)}" alt="">` : '<div class="cover"></div>'}
+      <div style="min-width:0;flex:1">
+        <h3>${escapeHTML(track.trackName)}</h3>
+        <p>${escapeHTML(track.artistName)}</p>
+        <p>${escapeHTML(track.primaryGenreName || 'ジャンル不明')}</p>
+      </div>
+    </div>
+    ${preview ? `<audio controls preload="none" src="${escapeHTML(preview)}"></audio>` : '<p class="sub">試聴音源はありません</p>'}
+    <a class="spotify" href="${escapeHTML(spotifyURL(track))}" target="_blank" rel="noopener noreferrer">▶ Spotifyで探す</a>
+  </article>`;
+}
 
-  // 選択ボタン
-  document.querySelectorAll('.chips').forEach(group => {
-    group.querySelectorAll('.chip').forEach(chip => {
-      chip.addEventListener('click', () => {
-        chip.classList.toggle('active');
-      });
-    });
-  });
+// Audio analysis: local file or CORS-accessible preview.
+// This estimates measurable acoustic features; it does not identify instruments.
+async function analyzeAudio(arrayBuffer) {
+  const AudioCtx = window.AudioContext || window.webkitAudioContext;
+  if (!AudioCtx) throw new Error('このブラウザは音声分析に対応していません。');
+  const ctx = new AudioCtx();
+  try {
+    const decoded = await ctx.decodeAudioData(arrayBuffer.slice(0));
+    const sampleRate = decoded.sampleRate;
+    const length = decoded.length;
+    const channels = decoded.numberOfChannels;
+    const channelData = [];
+    for (let c=0;c<channels;c++) channelData.push(decoded.getChannelData(c));
 
-  // HTMLエスケープ
-  function escapeHTML(value) {
-    return String(value ?? '').replace(/[&<>"']/g, c => ({
-      '&': '&amp;',
-      '<': '&lt;',
-      '>': '&gt;',
-      '"': '&quot;',
-      "'": '&#39;'
-    }[c]));
+    // Build a low-rate RMS envelope from 0.1-second blocks.
+    const hop = Math.max(1,Math.floor(sampleRate * 0.1));
+    const env = [];
+    let sumSquares = 0, sampleCount = 0, zc = 0, previous = 0;
+    for (let start=0; start<length; start+=hop) {
+      const end = Math.min(length,start+hop);
+      let blockSum = 0;
+      for (let i=start;i<end;i++) {
+        let v=0;
+        for (let c=0;c<channels;c++) v += channelData[c][i] / channels;
+        blockSum += v*v;
+        sumSquares += v*v;
+        sampleCount++;
+        if ((v >= 0 && previous < 0) || (v < 0 && previous >= 0)) zc++;
+        previous=v;
+      }
+      env.push(Math.sqrt(blockSum/Math.max(1,end-start)));
+    }
+    const rms = Math.sqrt(sumSquares/Math.max(1,sampleCount));
+    const zcr = zc/Math.max(1,sampleCount);
+    const mean = env.reduce((a,b)=>a+b,0)/Math.max(1,env.length);
+    const variance = env.reduce((a,b)=>a+(b-mean)**2,0)/Math.max(1,env.length);
+    const dynamic = Math.sqrt(variance);
+
+    // Autocorrelation of the RMS envelope; search plausible 60-180 BPM.
+    const minLag = Math.max(1,Math.floor(60/(180*0.1)));
+    const maxLag = Math.min(Math.floor(60/(60*0.1)),Math.floor(env.length/2));
+    let bestLag=0,bestScore=-Infinity;
+    for(let lag=minLag;lag<=maxLag;lag++){
+      let score=0,n=0;
+      for(let i=lag;i<env.length;i++){score+=(env[i]-mean)*(env[i-lag]-mean);n++;}
+      score/=Math.max(1,n);
+      if(score>bestScore){bestScore=score;bestLag=lag;}
+    }
+    let bpm=bestLag ? 60/(bestLag*0.1) : null;
+    if (bpm && bpm < 75) bpm *= 2;
+    if (bpm && bpm > 150) bpm /= 2;
+    if (bpm && (!Number.isFinite(bpm)||bpm<50||bpm>200)) bpm=null;
+
+    const duration=decoded.duration;
+    const energy = rms < 0.035 ? '控えめ' : rms < 0.12 ? '中程度' : '力強い';
+    const brightness = zcr < 0.045 ? '落ち着いた音の傾向' : zcr < 0.11 ? '中間的な音の傾向' : '明るく高域成分が多い傾向';
+    let mood='特徴を判定中';
+    if (rms < 0.045 && dynamic < 0.025) mood='穏やか・静かな傾向';
+    else if (rms > 0.12 && dynamic > 0.045) mood='力強い・躍動的な傾向';
+    else if (zcr < 0.055 && rms < 0.1) mood='落ち着いた・柔らかな傾向';
+    else if (zcr > 0.1) mood='明るく鋭い音の傾向';
+    else mood='中程度のエネルギー・バランス型';
+
+    return {bpm:bpm?Math.round(bpm):null,duration:Math.round(duration),energy,brightness,mood,rms,zcr};
+  } finally {
+    await ctx.close();
   }
+}
 
-  // Spotify検索リンク
-  function spotifyURL(track) {
-    const query = track.trackName + ' ' + track.artistName;
-
-    return 'https://open.spotify.com/search/' +
-      encodeURIComponent(query);
+async function getAudioAnalysis(base) {
+  const file = $('audioFile').files[0];
+  if (file) {
+    setStatus('選択した音源を分析しています...',45);
+    return await analyzeAudio(await file.arrayBuffer());
   }
+  if (base.previewUrl) {
+    setStatus('試聴音源から分析を試みています...',45);
+    const response = await fetch(base.previewUrl);
+    if (!response.ok) throw new Error('プレビュー音源を取得できませんでした。');
+    return await analyzeAudio(await response.arrayBuffer());
+  }
+  throw new Error('この曲の分析可能なプレビューがありません。音源ファイルを選ぶと分析できます。');
+}
 
-  // iTunes Search API
-  async function searchMusic(term, limit = 50) {
-    const url =
-      'https://itunes.apple.com/search?term=' +
-      encodeURIComponent(term) +
-      '&entity=song&limit=' + limit +
-      '&country=JP';
+function renderAnalysis(data, sourceLabel) {
+  const bpmText = data.bpm ? data.bpm + ' BPM' : '推定できません';
+  analysisBox.innerHTML = `
+    <div class="heading">🧠 曲の自動分析</div>
+    <p class="sub">${escapeHTML(sourceLabel)}を分析しました。以下は音声信号からの推定値です。</p>
+    <div class="grid">
+      <div class="metric"><small>テンポ</small><strong>${bpmText}</strong><p>RMS変化の周期から推定</p></div>
+      <div class="metric"><small>エネルギー</small><strong>${escapeHTML(data.energy)}</strong><p>音量の平均的な強さ</p></div>
+      <div class="metric"><small>音の明るさ</small><strong>${escapeHTML(data.brightness)}</strong><p>ゼロ交差率による簡易指標</p></div>
+      <div class="metric"><small>雰囲気の傾向</small><strong>${escapeHTML(data.mood)}</strong><p>音量・変化・高域傾向から簡易推定</p></div>
+    </div>
+    <p class="sub">長さ：約${Math.floor(data.duration/60)}分${data.duration%60}秒。楽器やボーカルの種類は、この分析だけでは確定できません。</p>`;
+}
 
-    const response = await fetch(url);
-
-    if (!response.ok) {
-      throw new Error('音楽データの取得に失敗しました。');
+async function run() {
+  const song=$('song').value.trim();
+  const artist=$('artist').value.trim();
+  const file=$('audioFile').files[0];
+  if(!song && !file){alert('曲名を入力するか、音源ファイルを選んでね！');return;}
+  button.disabled=true;
+  button.textContent='分析・検索中...';
+  analysisBox.innerHTML='<div class="heading">🧠 分析結果</div><div class="empty">音源を確認しています...</div>';
+  resultsBox.innerHTML='<div class="heading">♫ おすすめの曲</div><div class="empty">候補を探しています...</div>';
+  let base=null, audioData=null, analysisMessage='';
+  try{
+    setStatus('基準曲の情報を検索しています...',15);
+    if(song){
+      const found=await searchMusic([song,artist].filter(Boolean).join(' '),20);
+      if(!found.length) throw new Error('基準曲が見つかりませんでした。曲名を確認してね。');
+      base=found.find(t=>t.trackName.toLowerCase()===song.toLowerCase() &&
+        (!artist || t.artistName.toLowerCase().includes(artist.toLowerCase()))) || found[0];
+    }else{
+      // File-only mode: metadata is not available, so use filename as search text.
+      const name=file.name.replace(/\.[^.]+$/,'').replace(/[_-]+/g,' ');
+      $('song').value=name;
+      const found=await searchMusic(name,20);
+      if(found.length) base=found[0];
     }
 
-    const data = await response.json();
-    return data.results || [];
-  }
+    if(base){
+      try{
+        audioData=await getAudioAnalysis(base);
+        analysisMessage='音声データ';
+        renderAnalysis(audioData,analysisMessage);
+      }catch(err){
+        console.warn('Audio analysis unavailable:',err);
+        analysisMessage=err.message;
+        analysisBox.innerHTML=`<div class="heading">🧠 音声分析</div>
+          <div class="warning">この曲のプレビュー音源を自動取得できませんでした。<br>${escapeHTML(err.message)}<br><br>上の「分析する音源ファイル」から音源を選ぶと、BPMなどを分析できます。曲情報を使ったおすすめ検索は続けます。</div>`;
+      }
+    }else{
+      analysisBox.innerHTML='<div class="heading">🧠 音声分析</div><div class="warning">曲情報が見つからないため、選択した音源の基本的な音響特徴のみを分析しました。曲名を入力するとおすすめ検索も利用できます。</div>';
+      if(file){
+        try{audioData=await analyzeAudio(await file.arrayBuffer());renderAnalysis(audioData,'選択した音源');}
+        catch(e){analysisBox.innerHTML+=`<p class="sub">${escapeHTML(e.message)}</p>`;}
+      }
+    }
 
-  // 楽曲カード
-  function createCard(track) {
-    const image = track.artworkUrl100 || '';
-    const preview = track.previewUrl || '';
-    const spotify = spotifyURL(track);
-
-    return `
-      <div class="result">
-        <div class="result-top">
-
-          ${
-            image
-              ? `<img class="cover"
-                  src="${escapeHTML(image)}"
-                  alt="アルバム画像">`
-              : '<div class="cover"></div>'
-          }
-
-          <div style="min-width:0;flex:1">
-            <h3>${escapeHTML(track.trackName)}</h3>
-            <p>${escapeHTML(track.artistName)}</p>
-            <p>${escapeHTML(track.primaryGenreName || 'ジャンル不明')}</p>
-          </div>
-        </div>
-
-        ${
-          preview
-            ? `<audio controls preload="none"
-                src="${escapeHTML(preview)}"></audio>`
-            : '<p class="hint">試聴音源はありません。</p>'
-        }
-
-        <a class="spotify"
-          href="${escapeHTML(spotify)}"
-          target="_blank"
-          rel="noopener noreferrer">
-          ▶ Spotifyで探す
-        </a>
-      </div>
-    `;
-  }
-
-  // 検索メイン処理
-  async function search() {
-    const song = songInput.value.trim();
-    const artist = artistInput.value.trim();
-
-    if (!song) {
-      alert('曲名を入力してね！');
-      songInput.focus();
+    if(!base){
+      resultsBox.innerHTML='<div class="heading">♫ おすすめの曲</div><div class="empty">曲情報が見つかりませんでした。曲名を入力して再検索してね。</div>';
+      setStatus('分析が完了しました。',100);
       return;
     }
 
-    searchButton.disabled = true;
-    searchButton.textContent = '検索中...';
-
-    results.innerHTML = `
-      <div class="heading">♫ 楽曲を分析中</div>
-      <div class="status">おすすめの曲を探しています...</div>
-      <div class="empty">少し待ってね。</div>
-    `;
-
-    try {
-      // ① 基準曲を取得
-      const baseResults = await searchMusic(
-        [song, artist].filter(Boolean).join(' '),
-        20
-      );
-
-      if (baseResults.length === 0) {
-        throw new Error('基準曲が見つかりませんでした。');
-      }
-
-      // 曲名・アーティストの一致を優先
-      const base = baseResults.find(track =>
-        track.trackName.toLowerCase() === song.toLowerCase() &&
-        (!artist ||
-          track.artistName.toLowerCase().includes(artist.toLowerCase()))
-      ) || baseResults[0];
-
-      const genre = base.primaryGenreName || '';
-      const baseArtist = base.artistName;
-
-      // ② ジャンルから候補を検索
-      let candidates = [];
-
-      if (genre) {
-        candidates = await searchMusic(genre, 50);
-      }
-
-      // ③ アーティスト検索も追加
-      if (candidates.length < 15) {
-        const extra = await searchMusic(baseArtist, 50);
-        candidates = candidates.concat(extra);
-      }
-
-      // ④ 重複と基準曲を除外
-      const unique = new Map();
-
-      candidates.forEach(track => {
-        if (!track.trackId || track.trackId === base.trackId) {
-          return;
-        }
-
-        unique.set(String(track.trackId), track);
-      });
-
-      // ⑤ 候補の優先順位を決める
-      const recommended = [...unique.values()]
-        .map(track => {
-          const sameGenre =
-            genre &&
-            track.primaryGenreName?.toLowerCase() ===
-            genre.toLowerCase();
-
-          const sameArtist =
-            track.artistName?.toLowerCase() ===
-            baseArtist.toLowerCase();
-
-          return {
-            track,
-            sameGenre,
-            sameArtist,
-            score: (sameGenre ? 100 : 0) +
-                   (sameArtist ? 10 : 0)
-          };
-        })
-        .sort((a, b) => b.score - a.score)
-        .slice(0, 15);
-
-      // ⑥ 表示
-      results.innerHTML = `
-        <div class="heading">🎵 基準にした曲</div>
-
-        ${createCard(base)}
-
-        <div class="heading" style="margin-top:25px">
-          ✦ あなたへのおすすめ
-        </div>
-
-        <p class="hint">
-          基準曲のジャンル：
-          ${escapeHTML(genre || '不明')}
-        </p>
-
-        ${
-          recommended.length
-            ? recommended.map(item => `
-                <div>
-                  <p class="status">
-                    ${
-                      item.sameGenre
-                        ? '● 同ジャンル'
-                        : '● 関連候補'
-                    }
-                    ${
-                      item.sameArtist
-                        ? '・同アーティスト'
-                        : ''
-                    }
-                  </p>
-
-                  ${createCard(item.track)}
-                </div>
-              `).join('')
-            : '<div class="empty">おすすめ候補が見つかりませんでした。</div>'
-        }
-
-        <p class="hint">
-          ※ジャンルとアーティスト情報を利用した推薦です。
-          BPM・楽器・リズムなどの音響分析は今後追加予定です。
-        </p>
-      `;
-
-    } catch (error) {
-      console.error('SoundMatch error:', error);
-
-      results.innerHTML = `
-        <div class="heading">検索エラー</div>
-        <div class="empty">
-          ${escapeHTML(error.message)}
-          <br><br>
-          通信環境を確認して、もう一度試してね。
-        </div>
-      `;
-
-    } finally {
-      searchButton.disabled = false;
-      searchButton.textContent = '✦ 似た曲を探す';
+    setStatus('似た曲の候補を集めています...',75);
+    let candidates=[];
+    const genre=base.primaryGenreName||'';
+    if(genre) candidates=await searchMusic(genre,50);
+    if(candidates.length<20){
+      const extra=await searchMusic(base.artistName,50);
+      candidates=candidates.concat(extra);
     }
+    const unique=new Map();
+    for(const track of candidates){
+      if(!track.trackId || track.trackId===base.trackId) continue;
+      unique.set(String(track.trackId),track);
+    }
+    const ranked=[...unique.values()].map(track=>{
+      const sameGenre=!!genre && (track.primaryGenreName||'').toLowerCase()===genre.toLowerCase();
+      const sameArtist=(track.artistName||'').toLowerCase()===(base.artistName||'').toLowerCase();
+      return {track,sameGenre,sameArtist,score:(sameGenre?3:0)+(sameArtist?1:0)};
+    }).sort((a,b)=>b.score-a.score).slice(0,15);
+
+    resultsBox.innerHTML=`<div class="heading">🎵 基準にした曲</div>${card(base)}
+      <div class="heading" style="margin-top:20px">✦ おすすめの曲</div>
+      <p class="sub">基準曲のジャンル：${escapeHTML(genre||'不明')}。${audioData?'音響分析も完了しました。':'音声分析ができなかったため、曲情報を使って候補を検索しました。'}</p>
+      ${ranked.length?ranked.map(item=>`<div><span class="pill">${item.sameGenre?'同ジャンル':'関連候補'}</span>${item.sameArtist?'<span class="pill">同アーティスト</span>':''}${card(item.track)}</div>`).join(''):'<div class="empty">おすすめ候補が見つかりませんでした。</div>'}
+      <p class="sub">※現在の候補順位は主にジャンル・アーティスト情報に基づきます。候補曲それぞれのBPMを比較した順位ではありません。Spotifyリンクは曲名検索です。</p>`;
+    setStatus('完了！分析結果とおすすめ曲を表示しました。',100);
+  }catch(error){
+    console.error(error);
+    analysisBox.innerHTML='<div class="heading">🧠 分析結果</div><div class="empty">分析を完了できませんでした。</div>';
+    resultsBox.innerHTML=`<div class="heading">検索エラー</div><div class="empty">${escapeHTML(error.message)}<br><br>通信環境を確認して再試行してね。</div>`;
+    setStatus('処理に失敗しました。',0);
+  }finally{
+    button.disabled=false;
+    button.textContent='✦ 曲を分析して似た曲を探す';
   }
+}
 
-  // ボタンとEnterキー
-  searchButton.addEventListener('click', search);
-
-  songInput.addEventListener('keydown', event => {
-    if (event.key === 'Enter') search();
-  });
-
-  artistInput.addEventListener('keydown', event => {
-    if (event.key === 'Enter') search();
-  });
-
+button.addEventListener('click',run);
+$('song').addEventListener('keydown',e=>{if(e.key==='Enter')run();});
+$('artist').addEventListener('keydown',e=>{if(e.key==='Enter')run();});
 })();
 </script>
-
 </body>
 </html>
