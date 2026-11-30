@@ -3,72 +3,228 @@
 <html lang="ja">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#090811">
 <title>SoundMatch</title>
+
 <style>
-*{box-sizing:border-box}
-body{
-  margin:0;background:#090811;color:#f5f2ff;
-  font-family:system-ui,-apple-system,sans-serif;
+* {
+  box-sizing: border-box;
 }
-header{
-  padding:22px 20px;border-bottom:1px solid #282039;
-  display:flex;align-items:center;justify-content:space-between;
+
+body {
+  margin: 0;
+  background: #090811;
+  color: #f5f2ff;
+  font-family: system-ui, sans-serif;
 }
-.logo{font-size:23px;font-weight:800;letter-spacing:-1px}
-.logo span{color:#a879ff}
-.tag{font-size:10px;color:#b89aff;letter-spacing:2px}
-main{max-width:650px;margin:auto;padding:25px 18px 60px}
-.hero{text-align:center;padding:25px 0 30px}
-.hero h1{font-size:30px;line-height:1.35;margin:10px 0}
-.hero h1 span{color:#b18aff}
-.hero p{color:#9891aa;font-size:13px}
-.wave{font-size:35px;color:#a77aff}
-.panel{
-  background:#15111f;border:1px solid #302440;
-  border-radius:18px;padding:20px;margin-bottom:17px;
+
+header {
+  padding: 20px;
+  border-bottom: 1px solid #302440;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
 }
-.heading{font-size:15px;font-weight:700;margin-bottom:13px}
-label{display:block;color:#c3b8d6;font-size:12px;margin:15px 0 8px}
-input,select{
-  width:100%;padding:14px;background:#0d0a15;
-  border:1px solid #393047;border-radius:10px;
-  color:white;font-size:14px;outline:none;
+
+.logo {
+  font-size: 23px;
+  font-weight: 800;
 }
-input:focus,select:focus{border-color:#a879ff}
-.chips{display:flex;flex-wrap:wrap;gap:8px}
-.chip{
-  padding:9px 13px;border-radius:30px;
-  border:1px solid #40344f;background:#0e0b16;
-  color:#c9bfd8;font-size:12px;cursor:pointer;
+
+.logo span {
+  color: #a879ff;
 }
-.chip.active{
-  background:#6334a0;border-color:#b28aff;color:white;
+
+.tag {
+  color: #b89aff;
+  font-size: 10px;
+  letter-spacing: 2px;
 }
-button{
-  width:100%;border:0;border-radius:12px;padding:15px;
-  background:linear-gradient(110deg,#7440c8,#a45be8);
-  color:white;font-size:15px;font-weight:700;
-  cursor:pointer;margin-top:20px;
+
+main {
+  max-width: 650px;
+  margin: auto;
+  padding: 20px 16px 50px;
 }
-button:active{transform:scale(.98)}
-.hint{font-size:11px;color:#8e849e;margin-top:10px}
-.result{border-top:1px solid #302440;padding:15px 0}
-.result-top{display:flex;align-items:center;gap:13px}
-.cover{
-  width:55px;height:55px;flex-shrink:0;border-radius:11px;
-  display:grid;place-items:center;font-size:24px;
-  background:linear-gradient(135deg,#48236e,#a65cd3);
+
+.hero {
+  text-align: center;
+  padding: 28px 0;
 }
-.result h3{font-size:14px;margin:0 0 5px}
-.result p{font-size:11px;color:#9e94ad;margin:0}
-.score{margin-left:auto;color:#c49aff;font-weight:700;font-size:14px}
-.reason{font-size:11px;color:#aaa0b7;margin-top:10px}
-.empty{text-align:center;color:#8f859e;font-size:13px;padding:20px 0}
-footer{text-align:center;color:#655d70;font-size:11px;padding:25px}
+
+.wave {
+  color: #b18aff;
+  font-size: 35px;
+}
+
+.hero h1 {
+  font-size: 29px;
+}
+
+.hero h1 span {
+  color: #b18aff;
+}
+
+.hero p {
+  color: #9891aa;
+  font-size: 13px;
+}
+
+.panel {
+  background: #15111f;
+  border: 1px solid #302440;
+  border-radius: 17px;
+  padding: 19px;
+  margin-bottom: 17px;
+}
+
+.heading {
+  font-size: 15px;
+  font-weight: bold;
+  margin-bottom: 14px;
+}
+
+label {
+  display: block;
+  color: #c3b8d6;
+  font-size: 12px;
+  margin: 15px 0 8px;
+}
+
+input, select {
+  width: 100%;
+  padding: 14px;
+  background: #0d0a15;
+  border: 1px solid #393047;
+  border-radius: 10px;
+  color: white;
+  font-size: 14px;
+  outline: none;
+}
+
+input:focus, select:focus {
+  border-color: #a879ff;
+}
+
+.chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.chip {
+  width: auto;
+  margin: 0;
+  padding: 9px 13px;
+  border-radius: 30px;
+  border: 1px solid #40344f;
+  background: #0e0b16;
+  color: #c9bfd8;
+  font-size: 12px;
+}
+
+.chip.active {
+  background: #6334a0;
+  border-color: #b28aff;
+  color: white;
+}
+
+.main-button {
+  width: 100%;
+  padding: 16px;
+  margin-top: 12px;
+  border: none;
+  border-radius: 13px;
+  background: linear-gradient(110deg,#7440c8,#a45be8);
+  color: white;
+  font-size: 15px;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+.main-button:disabled {
+  opacity: .6;
+}
+
+.hint {
+  color: #8e849e;
+  font-size: 11px;
+  line-height: 1.7;
+}
+
+.result {
+  border-top: 1px solid #302440;
+  padding: 15px 0;
+}
+
+.result-top {
+  display: flex;
+  align-items: center;
+  gap: 13px;
+}
+
+.cover {
+  width: 58px;
+  height: 58px;
+  flex-shrink: 0;
+  border-radius: 10px;
+  object-fit: cover;
+  background: #302440;
+}
+
+.result h3 {
+  font-size: 14px;
+  margin: 0 0 5px;
+  overflow-wrap: anywhere;
+}
+
+.result p {
+  font-size: 11px;
+  color: #9e94ad;
+  margin: 3px 0;
+}
+
+.spotify {
+  display: inline-block;
+  margin-top: 12px;
+  padding: 10px 15px;
+  border-radius: 22px;
+  background: #1DB954;
+  color: #06140a;
+  text-decoration: none;
+  font-size: 12px;
+  font-weight: bold;
+}
+
+audio {
+  width: 100%;
+  margin-top: 12px;
+  height: 38px;
+}
+
+.empty {
+  text-align: center;
+  color: #8f859e;
+  font-size: 13px;
+  padding: 22px 0;
+}
+
+.status {
+  color: #b99aff;
+  font-size: 12px;
+  margin-bottom: 12px;
+}
+
+footer {
+  text-align: center;
+  color: #655d70;
+  font-size: 11px;
+  padding: 25px;
+}
 </style>
 </head>
+
 <body>
 
 <header>
@@ -77,425 +233,363 @@ footer{text-align:center;color:#655d70;font-size:11px;padding:25px}
 </header>
 
 <main>
-  <section class="hero">
-    <div class="wave">〰 ♫ 〰</div>
-    <h1>Find your <span>next favorite.</span></h1>
-    <p>好きな曲から、新しいお気に入りを。</p>
-  </section>
 
-  <section class="panel">
-    <div class="heading">🔍 基準にする曲</div>
-    <label>曲名</label>
-    <input id="song" placeholder="例：コウを追いかけて">
-    <label>アーティスト名（任意）</label>
-    <input id="artist" placeholder="アーティスト名を入力">
-  </section>
+<section class="hero">
+  <div class="wave">〰 ♫ 〰</div>
+  <h1>Find your <span>next favorite.</span></h1>
+  <p>好きな曲から、新しいお気に入りを。</p>
+</section>
 
-  <section class="panel">
-    <div class="heading">🎹 楽器構成</div>
-    <div class="chips" data-group="instrument">
-      <button class="chip active">ピアノ</button>
-      <button class="chip active">バイオリン</button>
-      <button class="chip">ギター</button>
-      <button class="chip">ストリングス</button>
-      <button class="chip">シンセ</button>
-      <button class="chip">ドラム</button>
-      <button class="chip">オーケストラ</button>
-    </div>
+<section class="panel">
+  <div class="heading">🔍 基準にする曲</div>
 
-    <label>テンポ・BPM</label>
-    <select id="bpm">
-      <option value="any">指定しない</option>
-      <option value="slow">ゆっくり（〜90）</option>
-      <option value="mid">普通（90〜120）</option>
-      <option value="fast">速い（120〜150）</option>
-      <option value="veryfast">かなり速い（150〜）</option>
-    </select>
+  <label for="song">曲名</label>
+  <input id="song" placeholder="例：コウを追いかけて">
 
-    <label>リズム</label>
-    <div class="chips" data-group="rhythm">
-      <button class="chip">8ビート</button>
-      <button class="chip">16ビート</button>
-      <button class="chip">3拍子</button>
-      <button class="chip">6/8拍子</button>
-      <button class="chip">跳ねるリズム</button>
-      <button class="chip">自由・流動的</button>
-    </div>
+  <label for="artist">アーティスト名（任意）</label>
+  <input id="artist" placeholder="アーティスト名">
+</section>
 
-    <label>ボーカル</label>
-    <div class="chips" data-group="vocal">
-      <button class="chip active">ボーカルなし</button>
-      <button class="chip">男性ボーカル</button>
-      <button class="chip">女性ボーカル</button>
-      <button class="chip">合唱</button>
-      <button class="chip">どれでも</button>
-    </div>
+<section class="panel">
+  <div class="heading">🎹 好みの音楽</div>
 
-    <label>曲の雰囲気</label>
-    <div class="chips" data-group="mood">
-      <button class="chip">切ない</button>
-      <button class="chip active">幻想的</button>
-      <button class="chip">壮大</button>
-      <button class="chip active">疾走感</button>
-      <button class="chip">穏やか</button>
-      <button class="chip">神秘的</button>
-      <button class="chip">暗い</button>
-      <button class="chip">明るい</button>
-    </div>
-  </section>
+  <label>楽器構成</label>
+  <div class="chips" data-group="instrument">
+    <button type="button" class="chip active">ピアノ</button>
+    <button type="button" class="chip active">バイオリン</button>
+    <button type="button" class="chip">ギター</button>
+    <button type="button" class="chip">ストリングス</button>
+    <button type="button" class="chip">シンセ</button>
+    <button type="button" class="chip">ドラム</button>
+    <button type="button" class="chip">オーケストラ</button>
+  </div>
 
-  <button id="search">✦ 似た曲を探す</button>
-  <p class="hint">※現在は画面・検索操作の試作版です。表示される結果はデモデータです。</p>
+  <label for="bpm">テンポ・BPM</label>
+  <select id="bpm">
+    <option value="any">指定しない</option>
+    <option value="slow">ゆっくり（〜90）</option>
+    <option value="mid">普通（90〜120）</option>
+    <option value="fast">速い（120〜150）</option>
+    <option value="veryfast">かなり速い（150〜）</option>
+  </select>
 
-  <section class="panel" id="results" style="margin-top:25px">
-    <div class="heading">♫ おすすめの曲</div>
-    <div class="empty">曲名や好みを入力して検索してみよう。</div>
-  </section>
+  <label>リズム</label>
+  <div class="chips" data-group="rhythm">
+    <button type="button" class="chip">8ビート</button>
+    <button type="button" class="chip">16ビート</button>
+    <button type="button" class="chip">3拍子</button>
+    <button type="button" class="chip">6/8拍子</button>
+    <button type="button" class="chip">跳ねるリズム</button>
+    <button type="button" class="chip">自由・流動的</button>
+  </div>
+
+  <label>ボーカル</label>
+  <div class="chips" data-group="vocal">
+    <button type="button" class="chip active">ボーカルなし</button>
+    <button type="button" class="chip">男性ボーカル</button>
+    <button type="button" class="chip">女性ボーカル</button>
+    <button type="button" class="chip">合唱</button>
+    <button type="button" class="chip">どれでも</button>
+  </div>
+
+  <label>曲の雰囲気</label>
+  <div class="chips" data-group="mood">
+    <button type="button" class="chip">切ない</button>
+    <button type="button" class="chip active">幻想的</button>
+    <button type="button" class="chip">壮大</button>
+    <button type="button" class="chip active">疾走感</button>
+    <button type="button" class="chip">穏やか</button>
+    <button type="button" class="chip">神秘的</button>
+    <button type="button" class="chip">暗い</button>
+    <button type="button" class="chip">明るい</button>
+  </div>
+</section>
+
+<button type="button" class="main-button" id="search">
+  ✦ 似た曲を探す
+</button>
+
+<p class="hint">
+  ※現在の推薦はジャンル・アーティスト情報を使った簡易方式です。
+</p>
+
+<section class="panel" id="results" style="margin-top:25px">
+  <div class="heading">♫ おすすめの曲</div>
+  <div class="empty">
+    曲名を入力して検索してみよう。
+  </div>
+</section>
+
 </main>
 
 <footer>SoundMatch · Discover your sound.</footer>
+
 <script>
-const searchButton = document.getElementById('search');
+(() => {
+  'use strict';
 
-searchButton.addEventListener('click', async () => {
-  const song = document.getElementById('song').value.trim();
-  const artist = document.getElementById('artist').value.trim();
+  const searchButton = document.getElementById('search');
   const results = document.getElementById('results');
+  const songInput = document.getElementById('song');
+  const artistInput = document.getElementById('artist');
 
-  if (!song) {
-    alert('曲名を入力してね！');
+  // 要素が取得できない場合はエラーを表示
+  if (!searchButton || !results || !songInput || !artistInput) {
+    console.error('SoundMatch: 必要なHTML要素が見つかりません。');
     return;
   }
 
-  const query = [song, artist].filter(Boolean).join(' ');
+  // 選択ボタン
+  document.querySelectorAll('.chips').forEach(group => {
+    group.querySelectorAll('.chip').forEach(chip => {
+      chip.addEventListener('click', () => {
+        chip.classList.toggle('active');
+      });
+    });
+  });
 
-  results.innerHTML = `
-    <div class="heading">♫ 楽曲を検索中...</div>
-    <div class="empty">音楽データを取得しています。</div>
-  `;
+  // HTMLエスケープ
+  function escapeHTML(value) {
+    return String(value ?? '').replace(/[&<>"']/g, c => ({
+      '&': '&amp;',
+      '<': '&lt;',
+      '>': '&gt;',
+      '"': '&quot;',
+      "'": '&#39;'
+    }[c]));
+  }
 
-  searchButton.disabled = true;
-  searchButton.textContent = '検索中...';
+  // Spotify検索リンク
+  function spotifyURL(track) {
+    const query = track.trackName + ' ' + track.artistName;
 
-  try {
+    return 'https://open.spotify.com/search/' +
+      encodeURIComponent(query);
+  }
+
+  // iTunes Search API
+  async function searchMusic(term, limit = 50) {
     const url =
       'https://itunes.apple.com/search?term=' +
-      encodeURIComponent(query) +
-      '&entity=song&limit=20&media=music';
+      encodeURIComponent(term) +
+      '&entity=song&limit=' + limit +
+      '&country=JP';
 
     const response = await fetch(url);
 
     if (!response.ok) {
-      throw new Error('検索に失敗しました');
+      throw new Error('音楽データの取得に失敗しました。');
     }
 
     const data = await response.json();
+    return data.results || [];
+  }
 
-    if (!data.results || data.results.length === 0) {
-      results.innerHTML = `
-        <div class="heading">検索結果</div>
-        <div class="empty">曲が見つかりませんでした。</div>
-      `;
+  // 楽曲カード
+  function createCard(track) {
+    const image = track.artworkUrl100 || '';
+    const preview = track.previewUrl || '';
+    const spotify = spotifyURL(track);
+
+    return `
+      <div class="result">
+        <div class="result-top">
+
+          ${
+            image
+              ? `<img class="cover"
+                  src="${escapeHTML(image)}"
+                  alt="アルバム画像">`
+              : '<div class="cover"></div>'
+          }
+
+          <div style="min-width:0;flex:1">
+            <h3>${escapeHTML(track.trackName)}</h3>
+            <p>${escapeHTML(track.artistName)}</p>
+            <p>${escapeHTML(track.primaryGenreName || 'ジャンル不明')}</p>
+          </div>
+        </div>
+
+        ${
+          preview
+            ? `<audio controls preload="none"
+                src="${escapeHTML(preview)}"></audio>`
+            : '<p class="hint">試聴音源はありません。</p>'
+        }
+
+        <a class="spotify"
+          href="${escapeHTML(spotify)}"
+          target="_blank"
+          rel="noopener noreferrer">
+          ▶ Spotifyで探す
+        </a>
+      </div>
+    `;
+  }
+
+  // 検索メイン処理
+  async function search() {
+    const song = songInput.value.trim();
+    const artist = artistInput.value.trim();
+
+    if (!song) {
+      alert('曲名を入力してね！');
+      songInput.focus();
       return;
     }
 
-    const escapeHTML = value =>
-      String(value ?? '').replace(/[&<>"']/g, char => ({
-        '&': '&amp;',
-        '<': '&lt;',
-        '>': '&gt;',
-        '"': '&quot;',
-        "'": '&#39;'
-      }[char]));
-
-    const songs = data.results;
+    searchButton.disabled = true;
+    searchButton.textContent = '検索中...';
 
     results.innerHTML = `
-      <div class="heading">
-        ♫ 検索結果
-        <span style="color:#a879ff">
-          ${songs.length}曲
-        </span>
-      </div>
+      <div class="heading">♫ 楽曲を分析中</div>
+      <div class="status">おすすめの曲を探しています...</div>
+      <div class="empty">少し待ってね。</div>
+    `;
 
-      ${songs.map((track, index) => {
-        const image = track.artworkUrl100 || '';
-        const preview = track.previewUrl || '';
-        const link = track.trackViewUrl || '';
-        const duration = track.trackTimeMillis
-          ? Math.floor(track.trackTimeMillis / 60000) +
-            ':' +
-            String(Math.floor(track.trackTimeMillis / 1000) % 60).padStart(2, '0')
-          : '';
+    try {
+      // ① 基準曲を取得
+      const baseResults = await searchMusic(
+        [song, artist].filter(Boolean).join(' '),
+        20
+      );
 
-        return `
-          <div class="result">
-            <div class="result-top">
-              <img
-                src="${escapeHTML(image)}"
-                alt=""
-                style="width:55px;height:55px;border-radius:10px;object-fit:cover"
-              >
+      if (baseResults.length === 0) {
+        throw new Error('基準曲が見つかりませんでした。');
+      }
 
-              <div style="min-width:0;flex:1">
-                <h3>${escapeHTML(track.trackName)}</h3>
-                <p>${escapeHTML(track.artistName)}</p>
-                <p>${escapeHTML(track.primaryGenreName || '')} ${duration}</p>
-              </div>
-            </div>
+      // 曲名・アーティストの一致を優先
+      const base = baseResults.find(track =>
+        track.trackName.toLowerCase() === song.toLowerCase() &&
+        (!artist ||
+          track.artistName.toLowerCase().includes(artist.toLowerCase()))
+      ) || baseResults[0];
 
-            ${
-              preview
-                ? `<audio controls preload="none"
-                    src="${escapeHTML(preview)}"
-                    style="width:100%;margin-top:12px"></audio>`
-                : `<p class="hint">試聴音源はありません</p>`
-            }
+      const genre = base.primaryGenreName || '';
+      const baseArtist = base.artistName;
 
-            ${
-              link
-                ? `<a href="${escapeHTML(link)}"
-                    target="_blank" rel="noopener noreferrer"
-                    style="display:inline-block;margin-top:8px;color:#bd9aff;font-size:12px">
-                    Apple Musicで開く ↗
-                   </a>`
-                : ''
-            }
-          </div>
-        `;
-      }).join('')}
+      // ② ジャンルから候補を検索
+      let candidates = [];
 
-      <p class="hint">
-        Appleの音楽データを使用しています。
+      if (genre) {
+        candidates = await searchMusic(genre, 50);
+      }
 
-<script>
-const searchButton = document.getElementById('search');
+      // ③ アーティスト検索も追加
+      if (candidates.length < 15) {
+        const extra = await searchMusic(baseArtist, 50);
+        candidates = candidates.concat(extra);
+      }
 
-// 選択ボタンの動作
-document.querySelectorAll('.chips').forEach(group => {
-  group.querySelectorAll('.chip').forEach(chip => {
-    chip.addEventListener('click', () => {
-      chip.classList.toggle('active');
-    });
-  });
-});
+      // ④ 重複と基準曲を除外
+      const unique = new Map();
 
-// HTMLエスケープ
-function escapeHTML(value) {
-  return String(value ?? '').replace(/[&<>"']/g, c => ({
-    '&': '&amp;',
-    '<': '&lt;',
-    '>': '&gt;',
-    '"': '&quot;',
-    "'": '&#39;'
-  }[c]));
-}
+      candidates.forEach(track => {
+        if (!track.trackId || track.trackId === base.trackId) {
+          return;
+        }
 
-// Spotify検索URL
-function spotifySearchURL(track) {
-  const query = `${track.trackName} ${track.artistName}`;
-  return 'https://open.spotify.com/search/' +
-    encodeURIComponent(query);
-}
+        unique.set(String(track.trackId), track);
+      });
 
-// iTunesから楽曲情報を取得
-async function searchMusic(term, limit = 50) {
-  const url =
-    'https://itunes.apple.com/search?term=' +
-    encodeURIComponent(term) +
-    '&entity=song&limit=' + limit +
-    '&country=JP';
+      // ⑤ 候補の優先順位を決める
+      const recommended = [...unique.values()]
+        .map(track => {
+          const sameGenre =
+            genre &&
+            track.primaryGenreName?.toLowerCase() ===
+            genre.toLowerCase();
 
-  const response = await fetch(url);
+          const sameArtist =
+            track.artistName?.toLowerCase() ===
+            baseArtist.toLowerCase();
 
-  if (!response.ok) {
-    throw new Error('楽曲データの取得に失敗しました');
-  }
+          return {
+            track,
+            sameGenre,
+            sameArtist,
+            score: (sameGenre ? 100 : 0) +
+                   (sameArtist ? 10 : 0)
+          };
+        })
+        .sort((a, b) => b.score - a.score)
+        .slice(0, 15);
 
-  const data = await response.json();
-  return data.results || [];
-}
+      // ⑥ 表示
+      results.innerHTML = `
+        <div class="heading">🎵 基準にした曲</div>
 
-// 楽曲カード
-function createSongCard(track) {
-  const image = track.artworkUrl100 || '';
-  const preview = track.previewUrl || '';
-  const spotifyURL = spotifySearchURL(track);
+        ${createCard(base)}
 
-  return `
-    <div class="result">
-      <div class="result-top">
-        <img
-          src="${escapeHTML(image)}"
-          alt=""
-          style="width:58px;height:58px;border-radius:10px;object-fit:cover"
-        >
-
-        <div style="min-width:0;flex:1">
-          <h3>${escapeHTML(track.trackName)}</h3>
-          <p>${escapeHTML(track.artistName)}</p>
-          <p>${escapeHTML(track.primaryGenreName || 'ジャンル不明')}</p>
+        <div class="heading" style="margin-top:25px">
+          ✦ あなたへのおすすめ
         </div>
-      </div>
 
-      ${
-        preview
-          ? `<audio controls preload="none"
-              src="${escapeHTML(preview)}"
-              style="width:100%;margin-top:12px"></audio>`
-          : '<p class="hint">試聴音源はありません</p>'
-      }
+        <p class="hint">
+          基準曲のジャンル：
+          ${escapeHTML(genre || '不明')}
+        </p>
 
-      <a
-        href="${escapeHTML(spotifyURL)}"
-        target="_blank"
-        rel="noopener noreferrer"
-        style="display:inline-block;margin-top:12px;padding:10px 15px;background:#1DB954;color:#07150b;border-radius:20px;text-decoration:none;font-size:12px;font-weight:bold"
-      >
-        ▶ Spotifyで聴く
-      </a>
-    </div>
-  `;
-}
+        ${
+          recommended.length
+            ? recommended.map(item => `
+                <div>
+                  <p class="status">
+                    ${
+                      item.sameGenre
+                        ? '● 同ジャンル'
+                        : '● 関連候補'
+                    }
+                    ${
+                      item.sameArtist
+                        ? '・同アーティスト'
+                        : ''
+                    }
+                  </p>
 
-// 検索ボタン
-searchButton.addEventListener('click', async () => {
-  const song = document.getElementById('song').value.trim();
-  const artist = document.getElementById('artist').value.trim();
-  const results = document.getElementById('results');
+                  ${createCard(item.track)}
+                </div>
+              `).join('')
+            : '<div class="empty">おすすめ候補が見つかりませんでした。</div>'
+        }
 
-  if (!song) {
-    alert('基準にする曲名を入力してね！');
-    return;
+        <p class="hint">
+          ※ジャンルとアーティスト情報を利用した推薦です。
+          BPM・楽器・リズムなどの音響分析は今後追加予定です。
+        </p>
+      `;
+
+    } catch (error) {
+      console.error('SoundMatch error:', error);
+
+      results.innerHTML = `
+        <div class="heading">検索エラー</div>
+        <div class="empty">
+          ${escapeHTML(error.message)}
+          <br><br>
+          通信環境を確認して、もう一度試してね。
+        </div>
+      `;
+
+    } finally {
+      searchButton.disabled = false;
+      searchButton.textContent = '✦ 似た曲を探す';
+    }
   }
 
-  searchButton.disabled = true;
-  searchButton.textContent = '✦ おすすめ曲を検索中...';
+  // ボタンとEnterキー
+  searchButton.addEventListener('click', search);
 
-  results.innerHTML = `
-    <div class="heading">♫ 楽曲を検索中</div>
-    <div class="empty">おすすめの曲を探しています...</div>
-  `;
+  songInput.addEventListener('keydown', event => {
+    if (event.key === 'Enter') search();
+  });
 
-  try {
-    // ① 基準曲を検索
-    const baseResults = await searchMusic(
-      [song, artist].filter(Boolean).join(' '), 20
-    );
+  artistInput.addEventListener('keydown', event => {
+    if (event.key === 'Enter') search();
+  });
 
-    if (!baseResults.length) {
-      throw new Error('基準曲が見つかりませんでした');
-    }
-
-    // 曲名・アーティストが一致する候補を優先
-    const base = baseResults.find(track =>
-      track.trackName.toLowerCase() === song.toLowerCase() &&
-      (!artist || track.artistName.toLowerCase().includes(artist.toLowerCase()))
-    ) || baseResults[0];
-
-    const genre = base.primaryGenreName || '';
-    const baseArtist = base.artistName;
-    const baseId = base.trackId;
-
-    // ② 同じジャンルの曲を検索
-    let candidates = [];
-
-    if (genre) {
-      candidates = await searchMusic(genre, 50);
-    }
-
-    // ③ 候補が少ない場合はアーティストでも検索
-    if (candidates.length < 10) {
-      const extra = await searchMusic(baseArtist, 50);
-      candidates = [...candidates, ...extra];
-    }
-
-    // ④ 重複を除外
-    const unique = new Map();
-
-    candidates.forEach(track => {
-      if (!track.trackId || track.trackId === baseId) return;
-      unique.set(String(track.trackId), track);
-    });
-
-    // ⑤ 類似候補を並べ替え
-    const recommended = [...unique.values()]
-      .map(track => {
-        const sameGenre =
-          genre &&
-          track.primaryGenreName?.toLowerCase() === genre.toLowerCase();
-
-        const sameArtist =
-          track.artistName?.toLowerCase() === baseArtist.toLowerCase();
-
-        return {
-          track,
-          sameGenre,
-          sameArtist,
-          score: (sameGenre ? 100 : 0) +
-                 (sameArtist ? 10 : 0)
-        };
-      })
-      .sort((a, b) => b.score - a.score)
-      .slice(0, 15);
-
-    // ⑥ 結果表示
-    results.innerHTML = `
-      <div class="heading">🎵 基準にした曲</div>
-
-      ${createSongCard(base)}
-
-      <div class="heading" style="margin-top:25px">
-        ✦ おすすめの曲
-      </div>
-
-      <p class="hint">
-        基準曲のジャンル：${escapeHTML(genre || '不明')}
-      </p>
-
-      ${
-        recommended.length
-          ? recommended.map(item => `
-              <div>
-                <p class="hint" style="color:#b99aff">
-                  ${
-                    item.sameGenre && item.sameArtist
-                      ? '同ジャンル・同アーティスト'
-                      : item.sameGenre
-                        ? '同ジャンル'
-                        : item.sameArtist
-                          ? '同アーティスト'
-                          : '関連候補'
-                  }
-                </p>
-                ${createSongCard(item.track)}
-              </div>
-            `).join('')
-          : '<div class="empty">おすすめ候補が見つかりませんでした。</div>'
-      }
-
-      <p class="hint">
-        Spotifyへのリンクは曲名とアーティスト名から検索しています。
-        推薦は現在ジャンル・アーティストを基準にしています。
-      </p>
-    `;
-
-  } catch (error) {
-    results.innerHTML = `
-      <div class="heading">検索エラー</div>
-      <div class="empty">
-        ${escapeHTML(error.message)}
-        <br><br>
-        通信環境を確認して再試行してね。
-      </div>
-    `;
-
-  } finally {
-    searchButton.disabled = false;
-    searchButton.textContent = '✦ 似た曲を探す';
-  }
-});
+})();
 </script>
+
 </body>
 </html>
-
