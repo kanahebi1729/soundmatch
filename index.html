@@ -155,77 +155,135 @@ footer{text-align:center;color:#655d70;font-size:11px;padding:25px}
 
 <footer>SoundMatch · Discover your sound.</footer>
 
-<script>
-document.querySelectorAll('.chips').forEach(group=>{
-  group.querySelectorAll('.chip').forEach(chip=>{
-    chip.addEventListener('click',()=>{
-      chip.classList.toggle('active');
-    });
-  });
+const searchButton = document.getElementById('search');
+
+searchButton.addEventListener('click', async () => {
+  const song = document.getElementById('song').value.trim();
+  const artist = document.getElementById('artist').value.trim();
+  const results = document.getElementById('results');
+
+  if (!song) {
+    alert('曲名を入力してね！');
+    return;
+  }
+
+  const query = [song, artist].filter(Boolean).join(' ');
+
+  results.innerHTML = `
+    <div class="heading">♫ 楽曲を検索中...</div>
+    <div class="empty">音楽データを取得しています。</div>
+  `;
+
+  searchButton.disabled = true;
+  searchButton.textContent = '検索中...';
+
+  try {
+    const url =
+      'https://itunes.apple.com/search?term=' +
+      encodeURIComponent(query) +
+      '&entity=song&limit=20&media=music';
+
+    const response = await fetch(url);
+
+    if (!response.ok) {
+      throw new Error('検索に失敗しました');
+    }
+
+    const data = await response.json();
+
+    if (!data.results || data.results.length === 0) {
+      results.innerHTML = `
+        <div class="heading">検索結果</div>
+        <div class="empty">曲が見つかりませんでした。</div>
+      `;
+      return;
+    }
+
+    const escapeHTML = value =>
+      String(value ?? '').replace(/[&<>"']/g, char => ({
+        '&': '&amp;',
+        '<': '&lt;',
+        '>': '&gt;',
+        '"': '&quot;',
+        "'": '&#39;'
+      }[char]));
+
+    const songs = data.results;
+
+    results.innerHTML = `
+      <div class="heading">
+        ♫ 検索結果
+        <span style="color:#a879ff">
+          ${songs.length}曲
+        </span>
+      </div>
+
+      ${songs.map((track, index) => {
+        const image = track.artworkUrl100 || '';
+        const preview = track.previewUrl || '';
+        const link = track.trackViewUrl || '';
+        const duration = track.trackTimeMillis
+          ? Math.floor(track.trackTimeMillis / 60000) +
+            ':' +
+            String(Math.floor(track.trackTimeMillis / 1000) % 60).padStart(2, '0')
+          : '';
+
+        return `
+          <div class="result">
+            <div class="result-top">
+              <img
+                src="${escapeHTML(image)}"
+                alt=""
+                style="width:55px;height:55px;border-radius:10px;object-fit:cover"
+              >
+
+              <div style="min-width:0;flex:1">
+                <h3>${escapeHTML(track.trackName)}</h3>
+                <p>${escapeHTML(track.artistName)}</p>
+                <p>${escapeHTML(track.primaryGenreName || '')} ${duration}</p>
+              </div>
+            </div>
+
+            ${
+              preview
+                ? `<audio controls preload="none"
+                    src="${escapeHTML(preview)}"
+                    style="width:100%;margin-top:12px"></audio>`
+                : `<p class="hint">試聴音源はありません</p>`
+            }
+
+            ${
+              link
+                ? `<a href="${escapeHTML(link)}"
+                    target="_blank" rel="noopener noreferrer"
+                    style="display:inline-block;margin-top:8px;color:#bd9aff;font-size:12px">
+                    Apple Musicで開く ↗
+                   </a>`
+                : ''
+            }
+          </div>
+        `;
+      }).join('')}
+
+      <p class="hint">
+        Appleの音楽データを使用しています。
+        試聴は提供されている楽曲のみ可能です。
+      </p>
+    `;
+
+  } catch (error) {
+    results.innerHTML = `
+      <div class="heading">エラー</div>
+      <div class="empty">
+        検索できませんでした。通信環境を確認して再試行してください。
+      </div>
+    `;
+  } finally {
+    searchButton.disabled = false;
+    searchButton.textContent = '✦ 似た曲を探す';
+  }
 });
 
-const demos=[
- {name:"幻想のピアノ",artist:"Demo Artist",emoji:"🎹",
-  instruments:["ピアノ","バイオリン","ストリングス"],
-  mood:["幻想的","切ない","疾走感"],score:95,
-  reason:"ピアノと弦楽器の構成、幻想的な雰囲気が近い"},
- {name:"星空の旋律",artist:"Demo Artist",emoji:"🌌",
-  instruments:["ピアノ","シンセ","ストリングス"],
-  mood:["幻想的","神秘的"],score:88,
-  reason:"音の広がりとメロディの雰囲気が近い"},
- {name:"疾走する記憶",artist:"Demo Artist",emoji:"⚡",
-  instruments:["ピアノ","バイオリン","ドラム"],
-  mood:["疾走感","壮大"],score:84,
-  reason:"テンポ感とリズムの勢いが近い"},
- {name:"静かな物語",artist:"Demo Artist",emoji:"🌙",
-  instruments:["ピアノ","バイオリン"],
-  mood:["切ない","穏やか"],score:80,
-  reason:"ピアノとバイオリンの音色が近い"}
-];
-
-document.getElementById('search').addEventListener('click',()=>{
- const song=document.getElementById('song').value.trim();
- const artist=document.getElementById('artist').value.trim();
- if(!song){
-   alert('基準にする曲名を入力してね！');
-   return;
- }
- const selected=group=>[...document.querySelectorAll(
-  `[data-group="${group}"] .chip.active`
- )].map(x=>x.textContent);
- const instruments=selected('instrument');
- const moods=selected('mood');
-
- const ranked=demos.map(item=>{
-   let score=item.score;
-   const common=item.instruments.filter(x=>instruments.includes(x)).length;
-   score+=common*2;
-   score+=item.mood.filter(x=>moods.includes(x)).length*2;
-   return {...item,score:Math.min(score,99)};
- }).sort((a,b)=>b.score-a.score);
-
- document.getElementById('results').innerHTML=
- `<div class="heading">♫ 「${escapeHTML(song)}」に似た曲</div>
- ${ranked.map(item=>`
- <div class="result">
-  <div class="result-top">
-   <div class="cover">${item.emoji}</div>
-   <div><h3>${item.name}</h3><p>${item.artist}</p></div>
-   <div class="score">${item.score}%</div>
-  </div>
-  <div class="reason">${item.reason}</div>
- </div>`).join('')}
- <p class="hint">入力曲：${escapeHTML(song)} ${escapeHTML(artist)}</p>
- <p class="hint">※これは動作確認用の仮の類似度です。</p>`;
-});
-
-function escapeHTML(str){
- return str.replace(/[&<>"']/g,c=>({
-  '&':'&amp;','<':'&lt;','>':'&gt;',
-  '"':'&quot;',"'":'&#39;'
- }[c]));
-}
-</script>
 </body>
 </html>
 
