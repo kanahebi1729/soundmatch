@@ -1,1 +1,231 @@
 
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#090811">
+<title>SoundMatch</title>
+<style>
+*{box-sizing:border-box}
+body{
+  margin:0;background:#090811;color:#f5f2ff;
+  font-family:system-ui,-apple-system,sans-serif;
+}
+header{
+  padding:22px 20px;border-bottom:1px solid #282039;
+  display:flex;align-items:center;justify-content:space-between;
+}
+.logo{font-size:23px;font-weight:800;letter-spacing:-1px}
+.logo span{color:#a879ff}
+.tag{font-size:10px;color:#b89aff;letter-spacing:2px}
+main{max-width:650px;margin:auto;padding:25px 18px 60px}
+.hero{text-align:center;padding:25px 0 30px}
+.hero h1{font-size:30px;line-height:1.35;margin:10px 0}
+.hero h1 span{color:#b18aff}
+.hero p{color:#9891aa;font-size:13px}
+.wave{font-size:35px;color:#a77aff}
+.panel{
+  background:#15111f;border:1px solid #302440;
+  border-radius:18px;padding:20px;margin-bottom:17px;
+}
+.heading{font-size:15px;font-weight:700;margin-bottom:13px}
+label{display:block;color:#c3b8d6;font-size:12px;margin:15px 0 8px}
+input,select{
+  width:100%;padding:14px;background:#0d0a15;
+  border:1px solid #393047;border-radius:10px;
+  color:white;font-size:14px;outline:none;
+}
+input:focus,select:focus{border-color:#a879ff}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{
+  padding:9px 13px;border-radius:30px;
+  border:1px solid #40344f;background:#0e0b16;
+  color:#c9bfd8;font-size:12px;cursor:pointer;
+}
+.chip.active{
+  background:#6334a0;border-color:#b28aff;color:white;
+}
+button{
+  width:100%;border:0;border-radius:12px;padding:15px;
+  background:linear-gradient(110deg,#7440c8,#a45be8);
+  color:white;font-size:15px;font-weight:700;
+  cursor:pointer;margin-top:20px;
+}
+button:active{transform:scale(.98)}
+.hint{font-size:11px;color:#8e849e;margin-top:10px}
+.result{border-top:1px solid #302440;padding:15px 0}
+.result-top{display:flex;align-items:center;gap:13px}
+.cover{
+  width:55px;height:55px;flex-shrink:0;border-radius:11px;
+  display:grid;place-items:center;font-size:24px;
+  background:linear-gradient(135deg,#48236e,#a65cd3);
+}
+.result h3{font-size:14px;margin:0 0 5px}
+.result p{font-size:11px;color:#9e94ad;margin:0}
+.score{margin-left:auto;color:#c49aff;font-weight:700;font-size:14px}
+.reason{font-size:11px;color:#aaa0b7;margin-top:10px}
+.empty{text-align:center;color:#8f859e;font-size:13px;padding:20px 0}
+footer{text-align:center;color:#655d70;font-size:11px;padding:25px}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="logo">Sound<span>Match</span></div>
+  <div class="tag">MUSIC DISCOVERY</div>
+</header>
+
+<main>
+  <section class="hero">
+    <div class="wave">〰 ♫ 〰</div>
+    <h1>Find your <span>next favorite.</span></h1>
+    <p>好きな曲から、新しいお気に入りを。</p>
+  </section>
+
+  <section class="panel">
+    <div class="heading">🔍 基準にする曲</div>
+    <label>曲名</label>
+    <input id="song" placeholder="例：コウを追いかけて">
+    <label>アーティスト名（任意）</label>
+    <input id="artist" placeholder="アーティスト名を入力">
+  </section>
+
+  <section class="panel">
+    <div class="heading">🎹 楽器構成</div>
+    <div class="chips" data-group="instrument">
+      <button class="chip active">ピアノ</button>
+      <button class="chip active">バイオリン</button>
+      <button class="chip">ギター</button>
+      <button class="chip">ストリングス</button>
+      <button class="chip">シンセ</button>
+      <button class="chip">ドラム</button>
+      <button class="chip">オーケストラ</button>
+    </div>
+
+    <label>テンポ・BPM</label>
+    <select id="bpm">
+      <option value="any">指定しない</option>
+      <option value="slow">ゆっくり（〜90）</option>
+      <option value="mid">普通（90〜120）</option>
+      <option value="fast">速い（120〜150）</option>
+      <option value="veryfast">かなり速い（150〜）</option>
+    </select>
+
+    <label>リズム</label>
+    <div class="chips" data-group="rhythm">
+      <button class="chip">8ビート</button>
+      <button class="chip">16ビート</button>
+      <button class="chip">3拍子</button>
+      <button class="chip">6/8拍子</button>
+      <button class="chip">跳ねるリズム</button>
+      <button class="chip">自由・流動的</button>
+    </div>
+
+    <label>ボーカル</label>
+    <div class="chips" data-group="vocal">
+      <button class="chip active">ボーカルなし</button>
+      <button class="chip">男性ボーカル</button>
+      <button class="chip">女性ボーカル</button>
+      <button class="chip">合唱</button>
+      <button class="chip">どれでも</button>
+    </div>
+
+    <label>曲の雰囲気</label>
+    <div class="chips" data-group="mood">
+      <button class="chip">切ない</button>
+      <button class="chip active">幻想的</button>
+      <button class="chip">壮大</button>
+      <button class="chip active">疾走感</button>
+      <button class="chip">穏やか</button>
+      <button class="chip">神秘的</button>
+      <button class="chip">暗い</button>
+      <button class="chip">明るい</button>
+    </div>
+  </section>
+
+  <button id="search">✦ 似た曲を探す</button>
+  <p class="hint">※現在は画面・検索操作の試作版です。表示される結果はデモデータです。</p>
+
+  <section class="panel" id="results" style="margin-top:25px">
+    <div class="heading">♫ おすすめの曲</div>
+    <div class="empty">曲名や好みを入力して検索してみよう。</div>
+  </section>
+</main>
+
+<footer>SoundMatch · Discover your sound.</footer>
+
+<script>
+document.querySelectorAll('.chips').forEach(group=>{
+  group.querySelectorAll('.chip').forEach(chip=>{
+    chip.addEventListener('click',()=>{
+      chip.classList.toggle('active');
+    });
+  });
+});
+
+const demos=[
+ {name:"幻想のピアノ",artist:"Demo Artist",emoji:"🎹",
+  instruments:["ピアノ","バイオリン","ストリングス"],
+  mood:["幻想的","切ない","疾走感"],score:95,
+  reason:"ピアノと弦楽器の構成、幻想的な雰囲気が近い"},
+ {name:"星空の旋律",artist:"Demo Artist",emoji:"🌌",
+  instruments:["ピアノ","シンセ","ストリングス"],
+  mood:["幻想的","神秘的"],score:88,
+  reason:"音の広がりとメロディの雰囲気が近い"},
+ {name:"疾走する記憶",artist:"Demo Artist",emoji:"⚡",
+  instruments:["ピアノ","バイオリン","ドラム"],
+  mood:["疾走感","壮大"],score:84,
+  reason:"テンポ感とリズムの勢いが近い"},
+ {name:"静かな物語",artist:"Demo Artist",emoji:"🌙",
+  instruments:["ピアノ","バイオリン"],
+  mood:["切ない","穏やか"],score:80,
+  reason:"ピアノとバイオリンの音色が近い"}
+];
+
+document.getElementById('search').addEventListener('click',()=>{
+ const song=document.getElementById('song').value.trim();
+ const artist=document.getElementById('artist').value.trim();
+ if(!song){
+   alert('基準にする曲名を入力してね！');
+   return;
+ }
+ const selected=group=>[...document.querySelectorAll(
+  `[data-group="${group}"] .chip.active`
+ )].map(x=>x.textContent);
+ const instruments=selected('instrument');
+ const moods=selected('mood');
+
+ const ranked=demos.map(item=>{
+   let score=item.score;
+   const common=item.instruments.filter(x=>instruments.includes(x)).length;
+   score+=common*2;
+   score+=item.mood.filter(x=>moods.includes(x)).length*2;
+   return {...item,score:Math.min(score,99)};
+ }).sort((a,b)=>b.score-a.score);
+
+ document.getElementById('results').innerHTML=
+ `<div class="heading">♫ 「${escapeHTML(song)}」に似た曲</div>
+ ${ranked.map(item=>`
+ <div class="result">
+  <div class="result-top">
+   <div class="cover">${item.emoji}</div>
+   <div><h3>${item.name}</h3><p>${item.artist}</p></div>
+   <div class="score">${item.score}%</div>
+  </div>
+  <div class="reason">${item.reason}</div>
+ </div>`).join('')}
+ <p class="hint">入力曲：${escapeHTML(song)} ${escapeHTML(artist)}</p>
+ <p class="hint">※これは動作確認用の仮の類似度です。</p>`;
+});
+
+function escapeHTML(str){
+ return str.replace(/[&<>"']/g,c=>({
+  '&':'&amp;','<':'&lt;','>':'&gt;',
+  '"':'&quot;',"'":'&#39;'
+ }[c]));
+}
+</script>
+</body>
+</html>
+
