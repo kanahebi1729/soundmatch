@@ -267,17 +267,229 @@ searchButton.addEventListener('click', async () => {
 
       <p class="hint">
         Appleの音楽データを使用しています。
-        試聴は提供されている楽曲のみ可能です。
+
+<script>
+const searchButton = document.getElementById('search');
+
+// 選択ボタンの動作
+document.querySelectorAll('.chips').forEach(group => {
+  group.querySelectorAll('.chip').forEach(chip => {
+    chip.addEventListener('click', () => {
+      chip.classList.toggle('active');
+    });
+  });
+});
+
+// HTMLエスケープ
+function escapeHTML(value) {
+  return String(value ?? '').replace(/[&<>"']/g, c => ({
+    '&': '&amp;',
+    '<': '&lt;',
+    '>': '&gt;',
+    '"': '&quot;',
+    "'": '&#39;'
+  }[c]));
+}
+
+// Spotify検索URL
+function spotifySearchURL(track) {
+  const query = `${track.trackName} ${track.artistName}`;
+  return 'https://open.spotify.com/search/' +
+    encodeURIComponent(query);
+}
+
+// iTunesから楽曲情報を取得
+async function searchMusic(term, limit = 50) {
+  const url =
+    'https://itunes.apple.com/search?term=' +
+    encodeURIComponent(term) +
+    '&entity=song&limit=' + limit +
+    '&country=JP';
+
+  const response = await fetch(url);
+
+  if (!response.ok) {
+    throw new Error('楽曲データの取得に失敗しました');
+  }
+
+  const data = await response.json();
+  return data.results || [];
+}
+
+// 楽曲カード
+function createSongCard(track) {
+  const image = track.artworkUrl100 || '';
+  const preview = track.previewUrl || '';
+  const spotifyURL = spotifySearchURL(track);
+
+  return `
+    <div class="result">
+      <div class="result-top">
+        <img
+          src="${escapeHTML(image)}"
+          alt=""
+          style="width:58px;height:58px;border-radius:10px;object-fit:cover"
+        >
+
+        <div style="min-width:0;flex:1">
+          <h3>${escapeHTML(track.trackName)}</h3>
+          <p>${escapeHTML(track.artistName)}</p>
+          <p>${escapeHTML(track.primaryGenreName || 'ジャンル不明')}</p>
+        </div>
+      </div>
+
+      ${
+        preview
+          ? `<audio controls preload="none"
+              src="${escapeHTML(preview)}"
+              style="width:100%;margin-top:12px"></audio>`
+          : '<p class="hint">試聴音源はありません</p>'
+      }
+
+      <a
+        href="${escapeHTML(spotifyURL)}"
+        target="_blank"
+        rel="noopener noreferrer"
+        style="display:inline-block;margin-top:12px;padding:10px 15px;background:#1DB954;color:#07150b;border-radius:20px;text-decoration:none;font-size:12px;font-weight:bold"
+      >
+        ▶ Spotifyで聴く
+      </a>
+    </div>
+  `;
+}
+
+// 検索ボタン
+searchButton.addEventListener('click', async () => {
+  const song = document.getElementById('song').value.trim();
+  const artist = document.getElementById('artist').value.trim();
+  const results = document.getElementById('results');
+
+  if (!song) {
+    alert('基準にする曲名を入力してね！');
+    return;
+  }
+
+  searchButton.disabled = true;
+  searchButton.textContent = '✦ おすすめ曲を検索中...';
+
+  results.innerHTML = `
+    <div class="heading">♫ 楽曲を検索中</div>
+    <div class="empty">おすすめの曲を探しています...</div>
+  `;
+
+  try {
+    // ① 基準曲を検索
+    const baseResults = await searchMusic(
+      [song, artist].filter(Boolean).join(' '), 20
+    );
+
+    if (!baseResults.length) {
+      throw new Error('基準曲が見つかりませんでした');
+    }
+
+    // 曲名・アーティストが一致する候補を優先
+    const base = baseResults.find(track =>
+      track.trackName.toLowerCase() === song.toLowerCase() &&
+      (!artist || track.artistName.toLowerCase().includes(artist.toLowerCase()))
+    ) || baseResults[0];
+
+    const genre = base.primaryGenreName || '';
+    const baseArtist = base.artistName;
+    const baseId = base.trackId;
+
+    // ② 同じジャンルの曲を検索
+    let candidates = [];
+
+    if (genre) {
+      candidates = await searchMusic(genre, 50);
+    }
+
+    // ③ 候補が少ない場合はアーティストでも検索
+    if (candidates.length < 10) {
+      const extra = await searchMusic(baseArtist, 50);
+      candidates = [...candidates, ...extra];
+    }
+
+    // ④ 重複を除外
+    const unique = new Map();
+
+    candidates.forEach(track => {
+      if (!track.trackId || track.trackId === baseId) return;
+      unique.set(String(track.trackId), track);
+    });
+
+    // ⑤ 類似候補を並べ替え
+    const recommended = [...unique.values()]
+      .map(track => {
+        const sameGenre =
+          genre &&
+          track.primaryGenreName?.toLowerCase() === genre.toLowerCase();
+
+        const sameArtist =
+          track.artistName?.toLowerCase() === baseArtist.toLowerCase();
+
+        return {
+          track,
+          sameGenre,
+          sameArtist,
+          score: (sameGenre ? 100 : 0) +
+                 (sameArtist ? 10 : 0)
+        };
+      })
+      .sort((a, b) => b.score - a.score)
+      .slice(0, 15);
+
+    // ⑥ 結果表示
+    results.innerHTML = `
+      <div class="heading">🎵 基準にした曲</div>
+
+      ${createSongCard(base)}
+
+      <div class="heading" style="margin-top:25px">
+        ✦ おすすめの曲
+      </div>
+
+      <p class="hint">
+        基準曲のジャンル：${escapeHTML(genre || '不明')}
+      </p>
+
+      ${
+        recommended.length
+          ? recommended.map(item => `
+              <div>
+                <p class="hint" style="color:#b99aff">
+                  ${
+                    item.sameGenre && item.sameArtist
+                      ? '同ジャンル・同アーティスト'
+                      : item.sameGenre
+                        ? '同ジャンル'
+                        : item.sameArtist
+                          ? '同アーティスト'
+                          : '関連候補'
+                  }
+                </p>
+                ${createSongCard(item.track)}
+              </div>
+            `).join('')
+          : '<div class="empty">おすすめ候補が見つかりませんでした。</div>'
+      }
+
+      <p class="hint">
+        Spotifyへのリンクは曲名とアーティスト名から検索しています。
+        推薦は現在ジャンル・アーティストを基準にしています。
       </p>
     `;
 
   } catch (error) {
     results.innerHTML = `
-      <div class="heading">エラー</div>
+      <div class="heading">検索エラー</div>
       <div class="empty">
-        検索できませんでした。通信環境を確認して再試行してください。
+        ${escapeHTML(error.message)}
+        <br><br>
+        通信環境を確認して再試行してね。
       </div>
     `;
+
   } finally {
     searchButton.disabled = false;
     searchButton.textContent = '✦ 似た曲を探す';
