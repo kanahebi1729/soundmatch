@@ -1,276 +1,48 @@
 <!DOCTYPE html>
 <html lang="ja">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="theme-color" content="#090811">
-<meta name="description" content="音源の特徴を比較して似た音楽を探すSoundMatch">
-<title>SoundMatch 4.0</title>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#090811"><meta name="description" content="音源の特徴を比較して似た音楽を探すSoundMatch"><title>SoundMatch 5.0</title>
 <style>
-:root{color-scheme:dark;--bg:#090811;--panel:#171321;--panel2:#0e0b16;--line:#332544;--text:#f5f2ff;--muted:#a69bb5;--purple:#b18aff;--purple2:#7543c8;--green:#1ed760}
-*{box-sizing:border-box}
-body{margin:0;background:radial-gradient(ellipse at 50% -20%,#2b1744 0%,var(--bg) 58%);color:var(--text);font-family:system-ui,-apple-system,"Segoe UI",sans-serif;min-height:100vh}
-header{padding:17px 19px;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;align-items:center;max-width:940px;margin:auto}
-.logo{font-size:23px;font-weight:850;letter-spacing:-1px}.logo span{color:var(--purple)}
-.tag{font-size:10px;letter-spacing:1.7px;color:#c1a5ff}
-main{max-width:780px;margin:auto;padding:22px 15px 55px}
-.hero{text-align:center;padding:24px 0 27px}.wave{font-size:30px;color:var(--purple)}
-.hero h1{font-size:clamp(27px,6vw,38px);margin:8px 0}.hero h1 span{color:var(--purple)}
-.hero p{font-size:13px;color:var(--muted);line-height:1.75}
-.panel{background:linear-gradient(145deg,#1b1526,#12101a);border:1px solid var(--line);border-radius:18px;padding:18px;margin-bottom:15px;box-shadow:0 12px 35px #0002}
-.heading{font-size:15px;font-weight:780;margin-bottom:13px}
-label{display:block;color:#c9bddb;font-size:12px;margin:14px 0 7px}
-input{width:100%;padding:13px;background:var(--panel2);border:1px solid #40344f;border-radius:10px;color:white;font-size:14px;outline:none}
-input:focus{border-color:var(--purple)}
-.sub{font-size:11px;color:var(--muted);line-height:1.7;margin-top:8px}
-button{font:inherit;cursor:pointer}
-.primary{width:100%;border:0;border-radius:12px;padding:15px;background:linear-gradient(110deg,#7440c8,#a45be8);color:white;font-size:15px;font-weight:750;margin-top:16px}
-.primary:disabled{opacity:.55;cursor:wait}
-.status{font-size:12px;color:#c4a7ff;margin:10px 0;min-height:18px}
-.progress{height:6px;border-radius:9px;background:#2a2134;overflow:hidden;margin-top:10px}
-.progress span{display:block;height:100%;width:0;background:linear-gradient(90deg,#8050d8,#c29cff);transition:width .25s}
-.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
-.metric{background:#0e0b16;border:1px solid #302440;border-radius:12px;padding:12px;min-width:0}
-.metric small{display:block;color:#a99bb9;font-size:11px;margin-bottom:6px}
-.metric strong{font-size:16px;color:#e9dcff;overflow-wrap:anywhere}
-.metric p{font-size:10px;color:#8f849c;margin:5px 0 0;line-height:1.5}
-.result{border-top:1px solid var(--line);padding:14px 0}
-.result-top{display:flex;gap:11px;align-items:center}
-.cover{width:57px;height:57px;border-radius:10px;object-fit:cover;background:#302440;flex-shrink:0}
-.result h3{font-size:14px;margin:0 0 5px;overflow-wrap:anywhere}
-.result p{font-size:11px;color:var(--muted);margin:3px 0}
-.spotify{display:inline-block;margin-top:10px;padding:9px 14px;border-radius:22px;background:var(--green);color:#06140a;text-decoration:none;font-size:12px;font-weight:800}
-audio{width:100%;height:37px;margin-top:9px}
-.empty{text-align:center;color:var(--muted);font-size:13px;padding:19px 5px;line-height:1.7}
-.pill{display:inline-block;background:#2a1c3d;color:#d6bdff;border:1px solid #533875;border-radius:20px;padding:4px 9px;font-size:10px;margin:3px 4px 3px 0}
-.warning{background:#211a2b;border:1px solid #514064;border-radius:12px;padding:12px;color:#c9bdd8;font-size:11px;line-height:1.75}
-.scoreline{height:5px;background:#30263d;border-radius:9px;margin:8px 0 2px;overflow:hidden}
-.scoreline span{display:block;height:100%;background:linear-gradient(90deg,#8050d8,#c29cff)}
-.why{font-size:11px;color:#c9bdd8;line-height:1.6;margin-top:7px}
-.smallbtn{border:1px solid #57416f;background:#21182d;color:#e6d9ff;border-radius:9px;padding:9px 12px;font-size:11px}
-footer{text-align:center;color:#71677d;font-size:11px;padding:24px}
-@media(max-width:430px){main{padding-left:12px;padding-right:12px}.panel{padding:15px}.grid{gap:7px}.metric{padding:10px}.metric strong{font-size:14px}}
-</style>
-</head>
-<body>
-<header><div class="logo">Sound<span>Match</span></div><div class="tag">AUDIO DNA · 4.0</div></header>
-<main>
-<section class="hero">
-  <div class="wave">〰 ♫ 〰</div>
-  <h1>Find your <span>sound twin.</span></h1>
-  <p>曲を1つ入れるだけ。音の特徴を細かく分析し、<br>音源同士を比べて似ている曲を探します。</p>
-</section>
-
-<section class="panel">
-  <div class="heading">🎧 基準にする曲</div>
-  <label for="song">曲名</label>
-  <input id="song" placeholder="例：Lemon" autocomplete="off">
-  <label for="artist">アーティスト名（任意）</label>
-  <input id="artist" placeholder="例：米津玄師" autocomplete="off">
-  <label for="audioFile">分析する音源ファイル（おすすめ）</label>
-  <input id="audioFile" type="file" accept="audio/*">
-  <p class="sub">音源ファイルを選ぶと、その音源を基準に分析します。選ばない場合は配信プレビューの取得を試します。ファイルは端末内で処理し、アップロードしません。</p>
-  <button class="primary" id="search" type="button">✦ 音楽DNAを分析して似た曲を探す</button>
-  <div id="status" class="status" role="status" aria-live="polite"></div>
-  <div class="progress" id="progress" hidden><span id="progressBar"></span></div>
-</section>
-
-<section class="panel" id="analysis">
-  <div class="heading">🧬 基準曲の音楽DNA</div>
-  <div class="empty">曲を検索すると、音源の特徴がここに表示されます。</div>
-</section>
-
-<section class="panel" id="results">
-  <div class="heading">♫ 音源比較ランキング</div>
-  <div class="empty">基準曲を分析すると、候補曲との比較を始めます。</div>
-</section>
-
-<section class="warning">
-  <strong>4.0の分析について</strong><br>
-  この版では、BPM・音量変化・低/中/高域バランス・スペクトル重心・音の粗さ・調性傾向・リズムの周期パターンなどを音源から抽出し、候補曲のプレビューも同じ方法で分析して比較します。候補音源を取得できない場合は、曲情報による暫定順位になります。楽器の個別識別・声質の細分類・歌い方のAI判定はまだ未搭載です。これらは次段階で専用モデルを追加します。
-</section>
-</main>
-<footer>SoundMatch 4.0 · Compare the sound, not just the name.</footer>
-
+:root{color-scheme:dark;--bg:#090811;--panel:#171321;--panel2:#0e0b16;--line:#332544;--text:#f5f2ff;--muted:#a69bb5;--purple:#b18aff;--purple2:#7543c8;--green:#1ed760;--red:#ff8d9b;--amber:#ffd18a}*{box-sizing:border-box}body{margin:0;background:radial-gradient(ellipse at 50% -20%,#2b1744 0%,var(--bg) 58%);color:var(--text);font-family:system-ui,-apple-system,"Segoe UI",sans-serif;min-height:100vh}header{padding:16px 18px;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;align-items:center;max-width:980px;margin:auto}.logo{font-size:23px;font-weight:850;letter-spacing:-1px}.logo span{color:var(--purple)}.tag{font-size:10px;letter-spacing:1.5px;color:#c1a5ff}main{max-width:820px;margin:auto;padding:18px 14px 48px}.hero{text-align:center;padding:20px 0 24px}.wave{font-size:29px;color:var(--purple)}.hero h1{font-size:clamp(27px,6vw,38px);margin:8px 0}.hero h1 span{color:var(--purple)}.hero p{font-size:13px;color:var(--muted);line-height:1.75}.panel{background:linear-gradient(145deg,#1b1526,#12101a);border:1px solid var(--line);border-radius:18px;padding:17px;margin-bottom:14px;box-shadow:0 12px 35px #0002}.heading{font-size:15px;font-weight:800;margin-bottom:12px}.sub{font-size:11px;color:var(--muted);line-height:1.7;margin:7px 0}.fieldlabel{display:block;color:#c9bddb;font-size:12px;margin:13px 0 7px}input{width:100%;padding:13px;background:var(--panel2);border:1px solid #40344f;border-radius:10px;color:white;font-size:14px;outline:none}input:focus{border-color:var(--purple)}input[type=file]{font-size:12px}.primary,.secondary,.smallbtn{font:inherit;cursor:pointer}.primary{width:100%;border:0;border-radius:12px;padding:15px;background:linear-gradient(110deg,#7440c8,#a45be8);color:white;font-size:15px;font-weight:780;margin-top:15px}.primary:disabled{opacity:.55;cursor:wait}.secondary,.smallbtn{border:1px solid #57416f;background:#21182d;color:#e6d9ff;border-radius:9px;padding:9px 12px;font-size:11px}.actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}.status{font-size:12px;color:#c4a7ff;margin:10px 0;min-height:18px}.progress{height:6px;border-radius:9px;background:#2a2134;overflow:hidden;margin-top:10px}.progress span{display:block;height:100%;width:0;background:linear-gradient(90deg,#8050d8,#c29cff);transition:width .25s}.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}.metric{background:#0e0b16;border:1px solid #302440;border-radius:12px;padding:11px;min-width:0}.metric small{display:block;color:#a99bb9;font-size:11px;margin-bottom:6px}.metric strong{font-size:15px;color:#e9dcff;overflow-wrap:anywhere}.metric p{font-size:10px;color:#8f849c;margin:5px 0 0;line-height:1.5}.result{border-top:1px solid var(--line);padding:14px 0}.result-top{display:flex;gap:11px;align-items:center}.cover{width:59px;height:59px;border-radius:10px;object-fit:cover;background:#302440;flex-shrink:0}.result h3{font-size:14px;margin:0 0 5px;overflow-wrap:anywhere}.result p{font-size:11px;color:var(--muted);margin:3px 0}.spotify{display:inline-block;margin-top:10px;padding:9px 14px;border-radius:22px;background:var(--green);color:#06140a;text-decoration:none;font-size:12px;font-weight:800}audio{width:100%;height:38px;margin-top:9px}.empty{text-align:center;color:var(--muted);font-size:13px;padding:18px 5px;line-height:1.7}.pill{display:inline-block;background:#2a1c3d;color:#d6bdff;border:1px solid #533875;border-radius:20px;padding:5px 10px;font-size:10px;margin:3px 4px 3px 0}.warning,.notice{background:#211a2b;border:1px solid #514064;border-radius:12px;padding:12px;color:#c9bdd8;font-size:11px;line-height:1.75}.notice{border-color:#3c3150}.notice strong{color:#e6d9ff}.scoreline{height:6px;background:#30263d;border-radius:9px;margin:8px 0 3px;overflow:hidden}.scoreline span{display:block;height:100%;background:linear-gradient(90deg,#8050d8,#c29cff)}.why{font-size:11px;color:#c9bdd8;line-height:1.6;margin-top:7px}.barrow{display:grid;grid-template-columns:74px 1fr 42px;gap:8px;align-items:center;margin:8px 0;font-size:10px;color:#c9bdd8}.bar{height:7px;background:#30263d;border-radius:8px;overflow:hidden}.bar i{display:block;height:100%;background:linear-gradient(90deg,#8050d8,#c29cff)}.diagnostic{display:flex;gap:7px;flex-wrap:wrap}.ok{color:#a7f0c0}.ng{color:#ffadb7}.muted{color:var(--muted)}.rank{font-size:12px;color:#d7c2ff;font-weight:800}.candidate-meta{display:flex;gap:6px;flex-wrap:wrap;margin-top:6px}details{border-top:1px solid var(--line);padding-top:11px;margin-top:12px}summary{font-size:12px;color:#d8c5f4;cursor:pointer}footer{text-align:center;color:#71677d;font-size:11px;padding:22px}@media(max-width:430px){main{padding-left:11px;padding-right:11px}.panel{padding:14px}.grid{gap:7px}.metric{padding:9px}.metric strong{font-size:13px}.barrow{grid-template-columns:66px 1fr 38px}}
+</style></head><body>
+<header><div class="logo">Sound<span>Match</span></div><div class="tag">AUDIO DNA · 5.0</div></header>
+<main><section class="hero"><div class="wave">〰 ♫ 〰</div><h1>Find your <span>sound twin.</span></h1><p>曲を1つ入れるだけ。音源の特徴を分析し、<br>候補曲も同じ方法で比較して似た曲を探します。</p></section>
+<section class="panel"><div class="heading">🎧 基準にする曲</div><label class="fieldlabel" for="song">曲名</label><input id="song" placeholder="例：Lemon" autocomplete="off"><label class="fieldlabel" for="artist">アーティスト名（任意）</label><input id="artist" placeholder="例：米津玄師" autocomplete="off"><label class="fieldlabel" for="audioFile">分析する音源ファイル（任意・推奨）</label><input id="audioFile" type="file" accept="audio/*"><p class="sub">ファイルを選ぶとその音源を基準に分析します。未選択なら配信プレビューの取得を試します。音源ファイルは端末内で処理し、アップロードしません。</p><button class="primary" id="search">✦ 音楽DNAを分析して似た曲を探す</button><div id="status" class="status" role="status" aria-live="polite"></div><div class="progress" id="progress" hidden><span id="progressBar"></span></div></section>
+<section class="panel" id="analysis"><div class="heading">🧬 基準曲の音楽DNA</div><div class="empty">曲を検索すると、音源の特徴がここに表示されます。</div></section>
+<section class="panel" id="results"><div class="heading">♫ 音源比較ランキング</div><div class="empty">基準曲を分析すると、候補曲との比較を始めます。</div></section>
+<section class="panel" id="diagnostics"><div class="heading">🛠 分析状況</div><div class="empty">検索後に、音源取得・比較の成功数を表示します。</div></section>
+<section class="warning"><strong>5.0の注意点</strong><br>この版はブラウザ内の音響解析です。BPM・周波数バランス・スペクトル・音量変化・調性傾向・リズム周期などを測定しますが、楽器名や歌声の種類を高精度に識別するAIではありません。配信プレビューは短い場合があり、ブラウザのCORS制限などで取得できないことがあります。比較できなかった曲に音源類似度を付けることはしません。</section></main><footer>SoundMatch 5.0 · Compare the sound, not just the name.</footer>
 <script>
-(() => {
-'use strict';
-const $=id=>document.getElementById(id);
-const button=$('search'), statusBox=$('status'), analysisBox=$('analysis'), resultsBox=$('results');
-const progress=$('progress'), progressBar=$('progressBar');
-const ITUNES='https://itunes.apple.com/search?country=JP&entity=song&limit=50&term=';
-const clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
-const mean=a=>a.length?a.reduce((x,y)=>x+y,0)/a.length:0;
-const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
-function setStatus(s,p){statusBox.textContent=s;if(typeof p==='number'){progress.hidden=false;progressBar.style.width=clamp(p,0,100)+'%';}else{progress.hidden=true;progressBar.style.width='0%';}}
-async function searchMusic(term,limit=50){
- const r=await fetch(ITUNES+encodeURIComponent(term)+'&limit='+limit);
- if(!r.ok)throw new Error('楽曲検索サービスに接続できませんでした。');
- const j=await r.json();return j.results||[];
-}
-function spotifyURL(t){return 'https://open.spotify.com/search/'+encodeURIComponent((t.trackName||'')+' '+(t.artistName||''));}
-function card(t,extra=''){
- const img=t.artworkUrl100||'',preview=t.previewUrl||'';
- return `<article class="result"><div class="result-top">${img?`<img class="cover" src="${esc(img)}" alt="">`:'<div class="cover"></div>'}<div style="min-width:0;flex:1"><h3>${esc(t.trackName)}</h3><p>${esc(t.artistName)}</p><p>${esc(t.primaryGenreName||'ジャンル不明')}</p></div></div>${extra}${preview?`<audio controls preload="none" src="${esc(preview)}"></audio>`:'<p class="sub">試聴音源なし</p>'}<a class="spotify" href="${esc(spotifyURL(t))}" target="_blank" rel="noopener noreferrer">▶ Spotifyで探す</a></article>`;
-}
-
-// Radix-2 FFT for compact spectral descriptors.
-function fft(re,im){
- const n=re.length;
- for(let i=1,j=0;i<n;i++){let bit=n>>1;for(;j&bit;bit>>=1)j^=bit;j^=bit;if(i<j){[re[i],re[j]]=[re[j],re[i]];[im[i],im[j]]=[im[j],im[i]];}}
- for(let len=2;len<=n;len<<=1){const ang=-2*Math.PI/len,wlenR=Math.cos(ang),wlenI=Math.sin(ang);
-  for(let i=0;i<n;i+=len){let wr=1,wi=0;for(let j=0;j<len/2;j++){const uR=re[i+j],uI=im[i+j],vR=re[i+j+len/2]*wr-im[i+j+len/2]*wi,vI=re[i+j+len/2]*wr+im[i+j+len/2]*wi;re[i+j]=uR+vR;im[i+j]=uI+vI;re[i+j+len/2]=uR-vR;im[i+j+len/2]=uI-vI;const nr=wr*wlenR-wi*wlenI;wi=wr*wlenI+wi*wlenR;wr=nr;}}
- }
-}
-function analyzeBuffer(buf){
- const sr=buf.sampleRate, ch=buf.numberOfChannels, dur=buf.duration;
- const targetRate=11025, stride=Math.max(1,Math.round(sr/targetRate)), rate=sr/stride;
- const src=[];for(let c=0;c<ch;c++)src.push(buf.getChannelData(c));
- const monoLen=Math.ceil(buf.length/stride), mono=new Float32Array(monoLen);
- for(let i=0,j=0;i<buf.length;i+=stride,j++){let v=0;for(let c=0;c<ch;c++)v+=src[c][i]/ch;mono[j]=v;}
- const N=2048,H=1024,re=new Float64Array(N),im=new Float64Array(N);
- const rmsFrames=[],centroids=[],rolloffs=[],flatness=[],zcrs=[],bands=[],chromas=[];
- const maxFrames=Math.min(180,Math.floor((mono.length-N)/H));
- for(let f=0;f<maxFrames;f++){
-  const start=f*H;let sq=0,zc=0,prev=mono[start],cr=0;
-  re.fill(0);im.fill(0);
-  for(let i=0;i<N;i++){const v=mono[start+i]||0;sq+=v*v;if((v>=0&&prev<0)||(v<0&&prev>=0))zc++;prev=v;re[i]=v*(0.5-0.5*Math.cos(2*Math.PI*i/(N-1)));}
-  fft(re,im);
-  let total=0,weighted=0,geolog=0,arith=0,rollTarget=0,roll=0;
-  const b=[0,0,0],chr=new Array(12).fill(0),powers=[];
-  for(let k=1;k<N/2;k++){const p=re[k]*re[k]+im[k]*im[k]+1e-12, hz=k*rate/N;total+=p;weighted+=hz*p;powers.push(p);arith+=p;geolog+=Math.log(p);
-   if(hz<150)b[0]+=p;else if(hz<2000)b[1]+=p;else if(hz<5000)b[2]+=p;
-   if(hz>=35&&hz<=5000){const midi=Math.round(69+12*Math.log2(hz/440));chr[((midi%12)+12)%12]+=p;}
-  }
-  rollTarget=total*.85;
-  for(let k=1;k<N/2;k++){roll+=re[k]*re[k]+im[k]*im[k];if(roll>=rollTarget){rolloffs.push(k*rate/N);break;}}
-  rmsFrames.push(Math.sqrt(sq/N));centroids.push(weighted/Math.max(total,1e-12));flatness.push(Math.exp(geolog/Math.max(1,powers.length))/(arith/Math.max(1,powers.length)));zcrs.push(zc/N);
-  const bs=b.reduce((s,x)=>s+x,0)||1;bands.push(b.map(x=>x/bs));
-  const cs=chr.reduce((s,x)=>s+x,0)||1;chromas.push(chr.map(x=>x/cs));
- }
- if(!rmsFrames.length)throw new Error('音源が短すぎるか、読み込めませんでした。');
- const env=rmsFrames, step=H/rate, envMean=mean(env);
- let bestLag=0,best=-Infinity;
- const minLag=Math.max(1,Math.floor(60/(180*step))),maxLag=Math.min(Math.floor(60/(55*step)),Math.floor(env.length/2));
- for(let lag=minLag;lag<=maxLag;lag++){let s=0,n=0;for(let i=lag;i<env.length;i++){s+=(env[i]-envMean)*(env[i-lag]-envMean);n++;}s/=Math.max(1,n);if(s>best){best=s;bestLag=lag;}}
- let bpm=bestLag?60/(bestLag*step):null;if(bpm&&bpm<75)bpm*=2;if(bpm&&bpm>150)bpm/=2;if(!bpm||bpm<50||bpm>210)bpm=null;
- const avgBand=[0,1,2].map(k=>mean(bands.map(x=>x[k])));
- const chroma=Array.from({length:12},(_,k)=>mean(chromas.map(x=>x[k])));
- const rhythm=[];for(let lag=1;lag<=8;lag++){let s=0,n=0;for(let i=lag;i<env.length;i++){s+=(env[i]-envMean)*(env[i-lag]-envMean);n++;}rhythm.push(s/Math.max(1,n));}
- const rs=Math.sqrt(mean(rhythm.map(x=>x*x)))||1;
- const sections=[];for(let s=0;s<8;s++){const a=Math.floor(env.length*s/8),b=Math.max(a+1,Math.floor(env.length*(s+1)/8));sections.push(mean(env.slice(a,b)));}
- const sm=mean(sections),sd=Math.sqrt(mean(sections.map(x=>(x-sm)**2)))||1;
- const dynamics=sd/(sm||1);
- const centroid=mean(centroids),flat=mean(flatness),zcr=mean(zcrs),roll=mean(rolloffs);
- const energy=mean(env);
- const bright=centroid<1400?'暗め・低域寄り':centroid<2600?'中間的':'明るめ・高域寄り';
- let mood='バランス型';if(bpm&&bpm>130&&energy>.08)mood='疾走感・高エネルギー';else if(energy<.045&&dynamics<.3)mood='静か・穏やか';else if(dynamics>.55)mood='展開の起伏が大きい';else if(centroid>2800)mood='明るくシャープ';else if(bpm&&bpm<85)mood='ゆったり';
- return {bpm,duration:dur,centroid,roll,flat,zcr,bands:avgBand,chroma,rhythm:rhythm.map(x=>x/rs),sections:sections.map(x=>x/(sm||1)),energy,dynamics,mood,bright};
-}
-async function decodeAndAnalyze(arrayBuffer){
- const AC=window.AudioContext||window.webkitAudioContext;if(!AC)throw new Error('このブラウザは音声分析に対応していません。');
- const ctx=new AC();try{const b=await ctx.decodeAudioData(arrayBuffer.slice(0));return analyzeBuffer(b);}finally{await ctx.close();}
-}
-async function analyzeBase(base){
- const file=$('audioFile').files[0];
- if(file){setStatus('選択した音源を読み込んでいます...',22);return decodeAndAnalyze(await file.arrayBuffer());}
- if(base?.previewUrl){setStatus('基準曲の試聴音源を取得しています...',22);const r=await fetch(base.previewUrl);if(!r.ok)throw new Error('基準曲のプレビューを取得できません。音源ファイルを選んでください。');return decodeAndAnalyze(await r.arrayBuffer());}
- throw new Error('分析用音源がありません。曲の音源ファイルを選択してください。');
-}
-function cosine(a,b){let dot=0,aa=0,bb=0;for(let i=0;i<Math.min(a.length,b.length);i++){dot+=a[i]*b[i];aa+=a[i]*a[i];bb+=b[i]*b[i];}return dot/(Math.sqrt(aa*bb)||1);}
-function relDiff(a,b,scale){return Math.exp(-Math.abs(a-b)/(scale||1));}
-function compare(a,b){
- const parts={
-  'BPM':a.bpm&&b.bpm?relDiff(Math.log(a.bpm),Math.log(b.bpm),.22):null,
-  '音域バランス':1-(Math.abs(a.bands[0]-b.bands[0])+Math.abs(a.bands[1]-b.bands[1])+Math.abs(a.bands[2]-b.bands[2]))/2,
-  '音色・スペクトル':(relDiff(a.centroid,b.centroid,700)+relDiff(a.roll,b.roll,1000)+relDiff(a.flat,b.flat,.12)+relDiff(a.zcr,b.zcr,.035))/4,
-  '調性の傾向':(cosine(a.chroma,b.chroma)+1)/2,
-  'リズムパターン':(cosine(a.rhythm,b.rhythm)+1)/2,
-  '曲の起伏':(relDiff(a.dynamics,b.dynamics,.5)+a.sections.reduce((s,x,i)=>s+relDiff(x,b.sections[i],.35),0)/8)/2
- };
- const weights={'BPM':.16,'音域バランス':.18,'音色・スペクトル':.22,'調性の傾向':.16,'リズムパターン':.18,'曲の起伏':.10};
- let sum=0,w=0;for(const k in parts){if(parts[k]!==null&&Number.isFinite(parts[k])){sum+=clamp(parts[k],0,1)*weights[k];w+=weights[k];}}
- return {score:Math.round(100*sum/(w||1)),parts};
-}
-function renderAnalysis(d,label){
- const bpm=d.bpm?d.bpm+' BPM':'推定不可';
- const pct=x=>Math.round(clamp(x*100,0,100))+'%';
- analysisBox.innerHTML=`<div class="heading">🧬 基準曲の音楽DNA</div><p class="sub">${esc(label)}から抽出した音響特徴。楽器名を直接認識した結果ではなく、音源信号の測定値です。</p>
- <div class="grid">
- <div class="metric"><small>テンポ</small><strong>${bpm}</strong><p>リズム周期から推定</p></div>
- <div class="metric"><small>音の明るさ</small><strong>${esc(d.bright)}</strong><p>スペクトル重心：約${Math.round(d.centroid)} Hz</p></div>
- <div class="metric"><small>低域 / 中域 / 高域</small><strong>${d.bands.map(pct).join(' / ')}</strong><p>周波数帯域のエネルギー比</p></div>
- <div class="metric"><small>音の密度傾向</small><strong>${d.flat>.35?'ノイズ成分多め':d.flat>.15?'中間的':'倍音・成分が集中'}</strong><p>スペクトルフラットネス</p></div>
- <div class="metric"><small>曲の起伏</small><strong>${d.dynamics>.6?'大きい':d.dynamics>.3?'中程度':'小さい'}</strong><p>区間ごとの音量変化</p></div>
- <div class="metric"><small>ムードの音響傾向</small><strong>${esc(d.mood)}</strong><p>複数の音響指標から推定</p></div>
- </div><p class="sub">分析対象：約${Math.round(d.duration)}秒。調性傾向・リズム周期・音域バランスも比較用データに含めています。</p>`;
-}
-function reasons(parts){return Object.entries(parts).filter(x=>x[1]!==null).sort((a,b)=>b[1]-a[1]).slice(0,3).map(x=>`${x[0]}が近い`).join('・');}
-async function fetchTrackFeatures(track){
- if(!track.previewUrl)throw new Error('previewなし');
- const r=await fetch(track.previewUrl);if(!r.ok)throw new Error('preview取得失敗');
- return decodeAndAnalyze(await r.arrayBuffer());
-}
-async function pool(items,limit,fn){
- const out=new Array(items.length);let next=0;
- async function worker(){while(true){const i=next++;if(i>=items.length)return;try{out[i]=await fn(items[i],i);}catch(e){out[i]=null;}}}
- await Promise.all(Array.from({length:limit},worker));return out;
-}
-async function run(){
- const song=$('song').value.trim(),artist=$('artist').value.trim(),file=$('audioFile').files[0];
- if(!song&&!file){alert('曲名を入力するか、音源ファイルを選んでね。');return;}
- button.disabled=true;button.textContent='音楽DNAを解析中...';
- analysisBox.innerHTML='<div class="heading">🧬 音楽DNA</div><div class="empty">基準曲を読み込んでいます...</div>';
- resultsBox.innerHTML='<div class="heading">♫ 音源比較ランキング</div><div class="empty">候補を準備しています...</div>';
- try{
-  let base=null;
-  if(song){setStatus('基準曲を検索しています...',8);const found=await searchMusic([song,artist].filter(Boolean).join(' '));if(!found.length)throw new Error('曲が見つかりませんでした。曲名を確認してください。');base=found.find(t=>t.trackName?.toLowerCase()===song.toLowerCase()&&(!artist||t.artistName?.toLowerCase().includes(artist.toLowerCase())))||found[0];}
-  else {const name=file.name.replace(/\.[^.]+$/,'').replace(/[_-]+/g,' ');$('song').value=name;const found=await searchMusic(name);base=found[0]||null;}
-  let baseFeatures;
-  try{baseFeatures=await analyzeBase(base);}catch(e){throw new Error('基準曲の音源を分析できませんでした。音源ファイルを選んで再試行してください。詳細：'+e.message);}
-  renderAnalysis(baseFeatures,file?'選択したローカル音源':'配信プレビュー');
-  setStatus('比較候補を集めています...',38);
-  const genre=base?.primaryGenreName||'';
-  const terms=[genre,base?.artistName||'',song].filter(Boolean);
-  let poolTracks=[];
-  for(let i=0;i<terms.length;i++){try{const found=await searchMusic(terms[i]);poolTracks.push(...found);}catch(e){}}
-  const map=new Map();
-  for(const t of poolTracks){if(!t.trackId||t.trackId===base?.trackId)continue;if((t.artistName||'').toLowerCase()===(base?.artistName||'').toLowerCase())continue;map.set(String(t.trackId),t);}
-  const candidates=[...map.values()].slice(0,24);
-  if(!candidates.length)throw new Error('比較候補が見つかりませんでした。');
-  setStatus(`候補曲の音源を分析中... 0 / ${candidates.length}`,48);
-  let done=0;
-  const analysed=await pool(candidates,3,async(t)=>{
-    const f=await fetchTrackFeatures(t);done++;setStatus(`候補曲の音源を分析中... ${done} / ${candidates.length}`,48+Math.round(done/candidates.length*42));return {track:t,features:f,comparison:compare(baseFeatures,f)};
-  });
-  const good=analysed.filter(Boolean).sort((a,b)=>b.comparison.score-a.comparison.score);
-  const bad=candidates.filter((t,i)=>!analysed[i]);
-  const genreFallback=bad.slice(0,5);
-  let html=`<div class="heading">🎧 基準にした曲</div>${card(base)}<div class="heading" style="margin-top:18px">✦ 音源比較ランキング</div>`;
-  if(good.length){
-   html+=`<p class="sub">${good.length}曲のプレビュー音源を同じ方法で分析し、音響特徴を比較しました。</p>`;
-   html+=good.slice(0,10).map((x,i)=>`<div><span class="pill">音源類似度の目安 ${x.comparison.score}%</span><div class="scoreline"><span style="width:${x.comparison.score}%"></span></div>${card(x.track,`<div class="why">似ている特徴：${esc(reasons(x.comparison.parts))}</div>`)}</div>`).join('');
-  }else{
-   html+='<div class="warning">候補曲のプレビュー音源をブラウザから取得できなかったため、音源同士の比較はできませんでした。</div>';
-  }
-  if(genreFallback.length){
-   html+=`<div class="heading" style="margin-top:18px">参考候補（音源比較なし）</div><p class="sub">プレビューを取得できなかった曲です。ここはジャンルなどの曲情報による候補で、音源類似度ランキングには含めていません。</p>`;
-   html+=genreFallback.map(t=>card(t,'<span class="pill">音源未比較</span>')).join('');
-  }
-  if(!good.length&&!genreFallback.length)html+='<div class="empty">比較できる候補がありませんでした。</div>';
-  resultsBox.innerHTML=html;
-  setStatus(good.length?`完了！ ${good.length}曲を音源比較しました。`: '検索完了。今回は音源比較できる候補がありませんでした。',100);
- }catch(e){
-  console.error(e);
-  analysisBox.innerHTML='<div class="heading">🧬 基準曲の音楽DNA</div><div class="warning">'+esc(e.message)+'</div>';
-  resultsBox.innerHTML='<div class="heading">検索エラー</div><div class="empty">'+esc(e.message)+'</div>';
-  setStatus('処理を完了できませんでした。',0);
- }finally{button.disabled=false;button.textContent='✦ 音楽DNAを分析して似た曲を探す';}
-}
-button.addEventListener('click',run);
-$('song').addEventListener('keydown',e=>{if(e.key==='Enter')run();});
-$('artist').addEventListener('keydown',e=>{if(e.key==='Enter')run();});
-})();
-</script>
-</body>
-</html>
+(()=>{'use strict';
+const $=id=>document.getElementById(id),button=$('search'),statusBox=$('status'),analysisBox=$('analysis'),resultsBox=$('results'),diagBox=$('diagnostics'),progress=$('progress'),progressBar=$('progressBar');
+const API='https://itunes.apple.com/search?country=JP&entity=song&limit=50&term=',clamp=(v,a,b)=>Math.max(a,Math.min(b,v)),mean=a=>a.length?a.reduce((x,y)=>x+y,0)/a.length:0,esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+function setStatus(s,p){statusBox.textContent=s;if(Number.isFinite(p)){progress.hidden=false;progressBar.style.width=clamp(p,0,100)+'%'}else{progress.hidden=true;progressBar.style.width='0%'}}
+async function searchMusic(term){const r=await fetch(API+encodeURIComponent(term));if(!r.ok)throw Error('楽曲検索サービスに接続できません');const j=await r.json();return j.results||[]}
+function spotifyURL(t){return 'https://open.spotify.com/search/'+encodeURIComponent((t.trackName||'')+' '+(t.artistName||''))}
+function card(t,extra='',previewState=''){const img=t.artworkUrl100||'',p=t.previewUrl||'';return `<article class="result"><div class="result-top">${img?`<img class="cover" src="${esc(img)}" alt="">`:'<div class="cover"></div>'}<div style="min-width:0;flex:1"><h3>${esc(t.trackName)}</h3><p>${esc(t.artistName)}</p><p>${esc(t.primaryGenreName||'ジャンル不明')}</p></div></div>${extra}${previewState?`<p class="sub">${esc(previewState)}</p>`:''}${p?`<audio controls preload="metadata" src="${esc(p)}"></audio>`:'<p class="sub">試聴URLなし</p>'}<a class="spotify" href="${esc(spotifyURL(t))}" target="_blank" rel="noopener noreferrer">▶ Spotifyで探す</a></article>`}
+function fft(re,im){const n=re.length;for(let i=1,j=0;i<n;i++){let bit=n>>1;for(;j&bit;bit>>=1)j^=bit;j^=bit;if(i<j){[re[i],re[j]]=[re[j],re[i]];[im[i],im[j]]=[im[j],im[i]]}}for(let len=2;len<=n;len<<=1){const ang=-2*Math.PI/len,wr0=Math.cos(ang),wi0=Math.sin(ang);for(let i=0;i<n;i+=len){let wr=1,wi=0;for(let j=0;j<len/2;j++){const ur=re[i+j],ui=im[i+j],vr=re[i+j+len/2]*wr-im[i+j+len/2]*wi,vi=re[i+j+len/2]*wr+im[i+j+len/2]*wi;re[i+j]=ur+vr;im[i+j]=ui+vi;re[i+j+len/2]=ur-vr;im[i+j+len/2]=ui-vi;const nr=wr*wr0-wi*wi0;wi=wr*wi0+wi*wr0;wr=nr}}}}
+const KEY_MAJOR=[6.35,2.23,3.48,2.33,4.38,4.09,2.52,5.19,2.39,3.66,2.29,2.88],KEY_MINOR=[6.33,2.68,3.52,5.38,2.60,3.53,2.54,4.75,3.98,2.69,3.34,3.17],NOTES=['ド','ド♯','レ','レ♯','ミ','ファ','ファ♯','ソ','ソ♯','ラ','ラ♯','シ'];
+function estimateKey(ch){let best={score:-2,name:'判定困難'};for(let k=0;k<12;k++){for(const [mode,prof] of [['長調',KEY_MAJOR],['短調',KEY_MINOR]]){let dot=0,a=0,b=0;for(let i=0;i<12;i++){const x=ch[i],y=prof[(i-k+12)%12];dot+=x*y;a+=x*x;b+=y*y}const score=dot/(Math.sqrt(a*b)||1);if(score>best.score)best={score,name:NOTES[k]+mode}}}return best.score>.72?best.name:'傾向弱め（'+best.name+'）'}
+function analyzeBuffer(buf){const sr=buf.sampleRate,channels=buf.numberOfChannels,N=2048,H=1024,target=11025,stride=Math.max(1,Math.round(sr/target)),rate=sr/stride,mono=new Float32Array(Math.ceil(buf.length/stride)),src=[];for(let c=0;c<channels;c++)src.push(buf.getChannelData(c));for(let i=0,j=0;i<buf.length;i+=stride,j++){let v=0;for(let c=0;c<channels;c++)v+=src[c][i]/channels;mono[j]=v}
+const re=new Float64Array(N),im=new Float64Array(N),rms=[],cent=[],rolls=[],flats=[],zcr=[],bands=[],chromas=[],flux=[];let prevSpec=new Float64Array(N/2),frames=Math.min(320,Math.max(0,Math.floor((mono.length-N)/H)));
+for(let f=0;f<frames;f++){const start=f*H;let sq=0,zc=0,prev=mono[start]||0;re.fill(0);im.fill(0);for(let i=0;i<N;i++){const v=mono[start+i]||0;sq+=v*v;if((v>=0&&prev<0)||(v<0&&prev>=0))zc++;prev=v;re[i]=v*(.5-.5*Math.cos(2*Math.PI*i/(N-1)))}fft(re,im);let total=0,weighted=0,geo=0,arith=0,roll=0,rollAt=0;const b=[0,0,0],chr=new Array(12).fill(0),spec=new Float64Array(N/2);for(let k=1;k<N/2;k++){const p=re[k]*re[k]+im[k]*im[k]+1e-12,hz=k*rate/N;spec[k]=Math.sqrt(p);total+=p;weighted+=hz*p;geo+=Math.log(p);arith+=p;if(hz<150)b[0]+=p;else if(hz<2000)b[1]+=p;else if(hz<5000)b[2]+=p;if(hz>=35&&hz<=5000){const m=Math.round(69+12*Math.log2(hz/440));chr[(m%12+12)%12]+=p}}
+const targetRoll=total*.85;for(let k=1;k<N/2;k++){roll+=re[k]*re[k]+im[k]*im[k];if(roll>=targetRoll){rollAt=k*rate/N;break}}let fl=0;for(let k=1;k<N/2;k++)fl+=Math.max(0,spec[k]-prevSpec[k]);flux.push(fl);prevSpec=spec;const bs=b.reduce((a,x)=>a+x,0)||1,cs=chr.reduce((a,x)=>a+x,0)||1;rms.push(Math.sqrt(sq/N));cent.push(weighted/(total||1));rolls.push(rollAt);flats.push(Math.exp(geo/(N/2-1))/(arith/(N/2-1)));zcr.push(zc/N);bands.push(b.map(x=>x/bs));chromas.push(chr.map(x=>x/cs))}
+if(frames<12)throw Error('音源が短すぎるか、解析できません（最低約1.2秒必要です）');
+// Onset-strength envelope: positive spectral flux, less dependent on overall loudness than raw RMS.
+const env=flux.map(x=>Math.log1p(x)),step=H/rate,em=mean(env);let bestLag=0,best=-Infinity;const minLag=Math.max(1,Math.floor(60/(190*step))),maxLag=Math.min(Math.floor(60/(55*step)),Math.floor(env.length*.65));for(let lag=minLag;lag<=maxLag;lag++){let s=0,n=0;for(let i=lag;i<env.length;i++){s+=(env[i]-em)*(env[i-lag]-em);n++}s/=Math.max(1,n);if(s>best){best=s;bestLag=lag}}
+let bpm=bestLag?60/(bestLag*step):null;if(bpm&&bpm<75)bpm*=2;if(bpm&&bpm>155)bpm/=2;if(!bpm||bpm<50||bpm>210)bpm=null;
+const band=[0,1,2].map(k=>mean(bands.map(x=>x[k]))),chroma=Array.from({length:12},(_,k)=>mean(chromas.map(x=>x[k]))),rhythm=[];for(let lag=1;lag<=12;lag++){let s=0,n=0;for(let i=lag;i<env.length;i++){s+=(env[i]-em)*(env[i-lag]-em);n++}rhythm.push(s/Math.max(1,n))}const rn=Math.sqrt(mean(rhythm.map(x=>x*x)))||1;const sections=[];for(let s=0;s<8;s++){const a=Math.floor(rms.length*s/8),b=Math.max(a+1,Math.floor(rms.length*(s+1)/8));sections.push(mean(rms.slice(a,b)))}const sm=mean(sections),sd=Math.sqrt(mean(sections.map(x=>(x-sm)**2)))||0,dynamics=sd/(sm||1);const energy=mean(rms),centroid=mean(cent),flat=mean(flats),roll=mean(rolls),zero=mean(zcr);const brightness=centroid<1300?'暗め':centroid<2600?'中間': '明るめ';let mood='バランス型';if(bpm>130&&energy>.07)mood='疾走感・高エネルギー';else if(energy<.035&&dynamics<.35)mood='静か・穏やか';else if(dynamics>.65)mood='展開の起伏が大きい';else if(centroid>2800)mood='明るくシャープ';else if(bpm&&bpm<85)mood='ゆったり';const fluxMean=mean(env),fluxSd=Math.sqrt(mean(env.map(x=>(x-fluxMean)**2)));return{bpm,duration:buf.duration,centroid,roll,flat,zcr:zero,bands:band,chroma,rhythm:rhythm.map(x=>x/rn),sections:sections.map(x=>x/(sm||1)),energy,dynamics,mood,brightness,key:estimateKey(chroma),onsetVariation:fluxSd/(Math.abs(fluxMean)+1e-6),frameCount:frames};}
+async function decodeAnalyze(ab){const AC=window.AudioContext||window.webkitAudioContext;if(!AC)throw Error('このブラウザはWeb Audio APIに対応していません');const ctx=new AC();try{return analyzeBuffer(await ctx.decodeAudioData(ab.slice(0)))}finally{await ctx.close()}}
+async function fetchBytes(url){const controller=new AbortController(),timer=setTimeout(()=>controller.abort(),13000);try{const r=await fetch(url,{mode:'cors',signal:controller.signal,cache:'no-store'});if(!r.ok)throw Error('HTTP '+r.status);return await r.arrayBuffer()}finally{clearTimeout(timer)}}
+async function baseAnalysis(track){const f=$('audioFile').files[0];if(f)return{features:await decodeAnalyze(await f.arrayBuffer()),source:'端末内の音源ファイル',fetch:'ローカル読込成功'};if(!track?.previewUrl)throw Error('基準曲に試聴プレビューがありません。音源ファイルを選択してください');try{return{features:await decodeAnalyze(await fetchBytes(track.previewUrl)),source:'iTunesプレビュー',fetch:'プレビュー取得・解析成功'}}catch(e){throw Error('基準曲のプレビュー取得に失敗：'+(e.name==='AbortError'?'タイムアウト':e.message)+'。音源ファイルを選択すると確実に分析できます')}}
+function cosine(a,b){let d=0,aa=0,bb=0;for(let i=0;i<Math.min(a.length,b.length);i++){d+=a[i]*b[i];aa+=a[i]*a[i];bb+=b[i]*b[i]}return d/(Math.sqrt(aa*bb)||1)}function sim(a,b,s){return Math.exp(-Math.abs(a-b)/(s||1))}function compare(a,b){const p={'テンポ':a.bpm&&b.bpm?sim(Math.log(a.bpm),Math.log(b.bpm),.18):null,'低中高域':1-(Math.abs(a.bands[0]-b.bands[0])+Math.abs(a.bands[1]-b.bands[1])+Math.abs(a.bands[2]-b.bands[2]))/2,'音色・スペクトル':(sim(a.centroid,b.centroid,550)+sim(a.roll,b.roll,800)+sim(a.flat,b.flat,.10)+sim(a.zcr,b.zcr,.025))/4,'調性傾向':(cosine(a.chroma,b.chroma)+1)/2,'リズム周期':(cosine(a.rhythm,b.rhythm)+1)/2,'曲の起伏':(sim(a.dynamics,b.dynamics,.4)+a.sections.reduce((s,x,i)=>s+sim(x,b.sections[i],.3),0)/8)/2,'音の動き':sim(a.onsetVariation,b.onsetVariation,.45)};const w={'テンポ':.15,'低中高域':.15,'音色・スペクトル':.20,'調性傾向':.13,'リズム周期':.17,'曲の起伏':.12,'音の動き':.08};let sum=0,weight=0,available=0;for(const k in p)if(p[k]!==null&&Number.isFinite(p[k])){sum+=clamp(p[k],0,1)*w[k];weight+=w[k];available++}return{score:Math.round(100*sum/(weight||1)),parts:p,coverage:Math.round(weight*100),available}}
+function reasons(p){return Object.entries(p).filter(x=>x[1]!==null).sort((a,b)=>b[1]-a[1]).slice(0,3).map(x=>x[0]+'が近い').join('・')}
+function renderAnalysis(d,label,source){const pct=x=>Math.round(x*100)+'%';analysisBox.innerHTML=`<div class="heading">🧬 基準曲の音楽DNA</div><p class="sub">${esc(label)}｜${esc(source)}。測定値であり、楽器名を直接認識した結果ではありません。</p><div class="grid"><div class="metric"><small>テンポ</small><strong>${d.bpm?Math.round(d.bpm)+' BPM':'推定困難'}</strong><p>オンセット強度の周期から推定</p></div><div class="metric"><small>調性の傾向</small><strong>${esc(d.key)}</strong><p>クロマ特徴と調性プロファイルによる概算</p></div><div class="metric"><small>音の明るさ</small><strong>${d.brightness}</strong><p>スペクトル重心 ${Math.round(d.centroid)} Hz</p></div><div class="metric"><small>低域 / 中域 / 高域</small><strong>${d.bands.map(pct).join(' / ')}</strong><p>帯域エネルギー比</p></div><div class="metric"><small>曲の起伏</small><strong>${d.dynamics>.6?'大きい':d.dynamics>.3?'中程度':'小さい'}</strong><p>区間ごとの音量変化</p></div><div class="metric"><small>音響ムード</small><strong>${esc(d.mood)}</strong><p>音響指標からの簡易推定</p></div></div><div style="margin-top:14px"><div class="sub">周波数バランス</div>${[['低域',d.bands[0]],['中域',d.bands[1]],['高域',d.bands[2]]].map(([n,v])=>`<div class="barrow"><span>${n}</span><div class="bar"><i style="width:${v*100}%"></i></div><span>${pct(v)}</span></div>`).join('')}</div><p class="sub">解析対象：約${Math.round(d.duration)}秒｜解析フレーム：${d.frameCount}｜スペクトルロールオフ：${Math.round(d.roll)} Hz</p>`}
+function interleave(groups){const out=[],max=Math.max(...groups.map(g=>g.length),0);for(let i=0;i<max;i++)for(const g of groups)if(g[i])out.push(g[i]);return out}
+async function collectCandidates(base,song){const artist=base?.artistName||$('artist').value.trim(),genre=base?.primaryGenreName||'',terms=[genre,artist,base?.trackName||song,[genre,artist].filter(Boolean).join(' '),[genre,song].filter(Boolean).join(' ')].filter(Boolean);const unique=[...new Set(terms)].slice(0,5);const groups=await Promise.all(unique.map(async q=>{try{return await searchMusic(q)}catch(e){return[]}}));const ordered=interleave(groups),seen=new Set(),artistCount=new Map(),out=[];for(const t of ordered){if(!t.trackId||String(t.trackId)===String(base?.trackId))continue;const id=String(t.trackId);if(seen.has(id))continue;seen.add(id);const ar=(t.artistName||'').toLowerCase(),count=artistCount.get(ar)||0;if(count>=3)continue;artistCount.set(ar,count+1);out.push(t);if(out.length>=36)break}return out}
+async function pool(items,limit,fn){const out=new Array(items.length);let next=0;async function worker(){while(true){const i=next++;if(i>=items.length)return;try{out[i]=await fn(items[i],i)}catch(e){out[i]={error:e.message||'解析失敗'}}}}await Promise.all(Array.from({length:limit},worker));return out}
+function renderDiagnostics(base,attempted,success,failed,source){diagBox.innerHTML=`<div class="heading">🛠 分析状況</div><div class="diagnostic"><span class="pill">基準音源：${esc(source)}</span><span class="pill">候補取得：${attempted}曲</span><span class="pill">音源比較成功：${success}曲</span><span class="pill">比較失敗：${failed}曲</span></div><p class="sub">音源比較成功の曲だけを類似度ランキングに掲載しています。取得失敗した曲を、音源比較済みとして扱うことはありません。</p>${failed?'<p class="sub ng">一部プレビューを取得できませんでした。配信元のURL・CORS・通信環境などが原因の可能性があります。</p>':'<p class="sub ok">取得した候補音源はすべて解析できました。</p>'}`}
+async function run(){const song=$('song').value.trim(),artist=$('artist').value.trim(),file=$('audioFile').files[0];if(!song&&!file){alert('曲名を入力するか、音源ファイルを選んでね');return}button.disabled=true;button.textContent='音楽DNAを解析中...';analysisBox.innerHTML='<div class="empty">基準曲を検索・解析しています...</div>';resultsBox.innerHTML='<div class="empty">候補曲を準備しています...</div>';diagBox.innerHTML='<div class="empty">音源取得状況を確認しています...</div>';
+try{let base=null;if(song){setStatus('基準曲を検索しています...',5);const found=await searchMusic([song,artist].filter(Boolean).join(' '));if(!found.length)throw Error('曲が見つかりません。曲名・アーティスト名を確認してください');base=found.find(t=>t.trackName?.toLowerCase()===song.toLowerCase()&&(!artist||t.artistName?.toLowerCase().includes(artist.toLowerCase())))||found[0];if(artist&&!base.artistName?.toLowerCase().includes(artist.toLowerCase()))throw Error('入力したアーティストと検索結果が一致しません。アーティスト名を確認してください')}else{const n=file.name.replace(/\.[^.]+$/,'').replace(/[_-]+/g,' ');$('song').value=n;try{base=(await searchMusic(n))[0]||null}catch(e){base=null}}
+setStatus('基準曲の音源を解析しています...',16);const baseResult=await baseAnalysis(base);const baseFeatures=baseResult.features;renderAnalysis(baseFeatures,base?.trackName||song||file.name,baseResult.source);
+setStatus('基準曲に合わせて候補曲を集めています...',30);const candidates=await collectCandidates(base,song||f
